@@ -6,6 +6,11 @@ on:
   schedule:
     - cron: "17 */4 * * *"
   workflow_dispatch:
+  push:
+    branches: [master]
+    paths:
+      - ".github/workflows/upstream-sync.yml"
+      - "UPSTREAM_SYNC.md"
 
 permissions:
   contents: write

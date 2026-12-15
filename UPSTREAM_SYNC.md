@@ -4,7 +4,7 @@
 
 ## 行为
 
-工作流：`.github/workflows/upstream-sync.yml`，每 4 小时的第 17 分钟运行一次，也可手动 `Run workflow`。
+工作流：`.github/workflows/upstream-sync.yml`，每 4 小时的第 17 分钟运行一次；同步 workflow 文件或本文档在 master 上变更时也会运行一次自检；也可手动 `Run workflow`。
 
 每次运行：
 
