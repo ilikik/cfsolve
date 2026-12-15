@@ -1,74 +1,80 @@
-name: Upstream sync PR
+name: Mirror upstream
 
-# Opens a review PR when chris124567/cfsolve/master advances.
-# It never merges anything and never runs code from the upstream commit.
+# Fully automatic backup/follow of chris124567/cfsolve.
+# It never opens a PR and never runs code from the upstream commit.
 on:
   schedule:
-    - cron: "17 3 * * *" # daily, 03:17 UTC
+    - cron: "17 */4 * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
-  pull-requests: write
 
 concurrency:
   group: upstream-sync
   cancel-in-progress: false
 
 jobs:
-  open-sync-pr:
+  mirror:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
-      - name: Check out fork master with full history
+      - name: Check out fork master with full history and tags
         uses: actions/checkout@v4
         with:
           ref: master
           fetch-depth: 0
           persist-credentials: true
 
-      - name: Fetch upstream and open review PR
+      - name: Mirror upstream and keep trusted automation workflows
         env:
-          # Optional fine-grained PAT for this repository. Without it, PRs are
-          # created by GITHUB_TOKEN (and will not trigger the repository CI).
-          GH_TOKEN: ${{ secrets.SYNC_TOKEN || github.token }}
           UPSTREAM_REPO: https://github.com/chris124567/cfsolve.git
         run: |
           set -euo pipefail
           git remote add upstream "$UPSTREAM_REPO"
-          # Do not import upstream tag namespace; snapshot tags are ours.
+          # Do not import upstream's tag namespace; snapshot tags are ours.
           git fetch --force --no-tags upstream master
+          git fetch --force --tags origin
           UPSTREAM_SHA="$(git rev-parse upstream/master)"
+          SHORT="${UPSTREAM_SHA:0:12}"
+          TAG="upstream-snapshot/${UPSTREAM_SHA}"
           echo "Upstream: $UPSTREAM_SHA"
+
+          if git rev-parse -q --verify "refs/tags/${TAG}" >/dev/null; then
+            if [ "$(git rev-parse "${TAG}^{commit}")" != "$UPSTREAM_SHA" ]; then
+              echo "Snapshot tag ${TAG} points at a different commit; refusing to continue." >&2
+              exit 1
+            fi
+            echo "Snapshot tag already exists: ${TAG}"
+          else
+            git tag "${TAG}" "${UPSTREAM_SHA}"
+            git push origin "refs/tags/${TAG}"
+            echo "Created snapshot tag: ${TAG}"
+          fi
 
           if git merge-base --is-ancestor "$UPSTREAM_SHA" HEAD; then
             echo "No new upstream commits."
             exit 0
           fi
 
-          SHORT="${UPSTREAM_SHA:0:12}"
-          TAG="upstream-snapshot/${UPSTREAM_SHA}"
-          if git rev-parse -q --verify "refs/tags/${TAG}" >/dev/null; then
-            if [ "$(git rev-parse "${TAG}^{commit}")" != "$UPSTREAM_SHA" ]; then
-              echo "Snapshot tag ${TAG} points at a different commit; refusing to continue." >&2
-              exit 1
-            fi
-          else
-            git tag "${TAG}" "${UPSTREAM_SHA}"
-            git push origin "refs/tags/${TAG}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          # Keep our own automation files trusted. Upstream workflow changes are
+          # still preserved in the snapshot tag, but not adopted on master.
+          TRUSTED_WORKFLOWS="$(mktemp -d)"
+          cp -a .github/workflows/. "$TRUSTED_WORKFLOWS"/
+
+          git merge --no-ff --no-edit -X ours \
+            -m "Mirror upstream cfsolve ${SHORT} (${UPSTREAM_SHA})" "${UPSTREAM_SHA}"
+
+          rm -rf .github/workflows
+          mkdir -p .github/workflows
+          cp -a "$TRUSTED_WORKFLOWS"/. .github/workflows/
+          git add -A .github/workflows
+          if ! git diff --cached --quiet; then
+            git commit -m "Keep fork's trusted workflows"
           fi
 
-          OPEN="$(gh pr list --state open --limit 100 --json headRefName --jq '.[].headRefName' | grep -E '^upstream-sync/' || true)"
-          if [ -n "$OPEN" ]; then
-            echo "An upstream-sync PR is already open: $OPEN"
-            exit 0
-          fi
-
-          BRANCH="upstream-sync/${SHORT}"
-          git push origin "${UPSTREAM_SHA}:refs/heads/${BRANCH}"
-
-          COMMITS="$(git log --oneline -20 "HEAD..${UPSTREAM_SHA}")"
-          BODY="$(printf 'Automated upstream snapshot: %s at `%s`.\n\nDo not auto-merge. Review build scripts, Cargo manifests, Actions workflows and dependency changes before merging.\n\nSnapshot tag: `%s`\n\nRecent upstream commits:\n\n```\n%s\n```\n' \
-            "$UPSTREAM_REPO" "$UPSTREAM_SHA" "$TAG" "$COMMITS")"
-          gh pr create --base master --head "${BRANCH}" \
-            --title "Sync upstream cfsolve ${SHORT}" --body "$BODY"
+          git push origin HEAD:refs/heads/master
+          echo "Mirrored upstream ${SHORT} to master."
