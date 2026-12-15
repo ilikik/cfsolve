@@ -1,0 +1,190 @@
+{
+  "date": "2026-12-15",
+  "config": {
+    "concurrency": 4,
+    "trials_per_site": 3,
+    "timeout_seconds": 120,
+    "sites": [
+      "nopecha",
+      "exitlag",
+      "esports",
+      "rustclash"
+    ]
+  },
+  "profile_reference_build": "f60d35ea941bf6cb",
+  "overall": {
+    "attempts": 12,
+    "successes": 12,
+    "success_rate": 1.0,
+    "duration_seconds": {
+      "min": 10.594,
+      "median": 12.11,
+      "mean": 12.253,
+      "max": 13.938
+    }
+  },
+  "by_site": {
+    "nopecha": {
+      "attempts": 3,
+      "successes": 3,
+      "success_rate": 1.0,
+      "challenge_seen": 3,
+      "clearance_present": 3,
+      "duration_seconds": {
+        "min": 10.937,
+        "median": 11.953,
+        "mean": 12.276,
+        "max": 13.938
+      }
+    },
+    "exitlag": {
+      "attempts": 3,
+      "successes": 3,
+      "success_rate": 1.0,
+      "challenge_seen": 3,
+      "clearance_present": 3,
+      "duration_seconds": {
+        "min": 11.234,
+        "median": 12.157,
+        "mean": 12.396,
+        "max": 13.797
+      }
+    },
+    "esports": {
+      "attempts": 3,
+      "successes": 3,
+      "success_rate": 1.0,
+      "challenge_seen": 3,
+      "clearance_present": 3,
+      "duration_seconds": {
+        "min": 10.594,
+        "median": 12.469,
+        "mean": 12.245,
+        "max": 13.672
+      }
+    },
+    "rustclash": {
+      "attempts": 3,
+      "successes": 3,
+      "success_rate": 1.0,
+      "challenge_seen": 3,
+      "clearance_present": 3,
+      "duration_seconds": {
+        "min": 10.671,
+        "median": 12.063,
+        "mean": 12.094,
+        "max": 13.547
+      }
+    }
+  },
+  "trials": [
+    {
+      "site": "esports",
+      "trial": 0,
+      "outcome": "success",
+      "duration_seconds": 13.672,
+      "challenge_seen": true,
+      "clearance_present": true,
+      "final_page_bytes": 177403
+    },
+    {
+      "site": "esports",
+      "trial": 1,
+      "outcome": "success",
+      "duration_seconds": 10.594,
+      "challenge_seen": true,
+      "clearance_present": true,
+      "final_page_bytes": 177403
+    },
+    {
+      "site": "esports",
+      "trial": 2,
+      "outcome": "success",
+      "duration_seconds": 12.469,
+      "challenge_seen": true,
+      "clearance_present": true,
+      "final_page_bytes": 177403
+    },
+    {
+      "site": "exitlag",
+      "trial": 0,
+      "outcome": "success",
+      "duration_seconds": 13.797,
+      "challenge_seen": true,
+      "clearance_present": true,
+      "final_page_bytes": 678457
+    },
+    {
+      "site": "exitlag",
+      "trial": 1,
+      "outcome": "success",
+      "duration_seconds": 11.234,
+      "challenge_seen": true,
+      "clearance_present": true,
+      "final_page_bytes": 678457
+    },
+    {
+      "site": "exitlag",
+      "trial": 2,
+      "outcome": "success",
+      "duration_seconds": 12.157,
+      "challenge_seen": true,
+      "clearance_present": true,
+      "final_page_bytes": 678457
+    },
+    {
+      "site": "nopecha",
+      "trial": 0,
+      "outcome": "success",
+      "duration_seconds": 13.938,
+      "challenge_seen": true,
+      "clearance_present": true,
+      "final_page_bytes": 143241
+    },
+    {
+      "site": "nopecha",
+      "trial": 1,
+      "outcome": "success",
+      "duration_seconds": 10.937,
+      "challenge_seen": true,
+      "clearance_present": true,
+      "final_page_bytes": 143241
+    },
+    {
+      "site": "nopecha",
+      "trial": 2,
+      "outcome": "success",
+      "duration_seconds": 11.953,
+      "challenge_seen": true,
+      "clearance_present": true,
+      "final_page_bytes": 143241
+    },
+    {
+      "site": "rustclash",
+      "trial": 0,
+      "outcome": "success",
+      "duration_seconds": 13.547,
+      "challenge_seen": true,
+      "clearance_present": true,
+      "final_page_bytes": 388393
+    },
+    {
+      "site": "rustclash",
+      "trial": 1,
+      "outcome": "success",
+      "duration_seconds": 10.671,
+      "challenge_seen": true,
+      "clearance_present": true,
+      "final_page_bytes": 388393
+    },
+    {
+      "site": "rustclash",
+      "trial": 2,
+      "outcome": "success",
+      "duration_seconds": 12.063,
+      "challenge_seen": true,
+      "clearance_present": true,
+      "final_page_bytes": 388393
+    }
+  ]
+}

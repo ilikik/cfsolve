@@ -60,3 +60,15 @@ From a built cfsolve checkout:
 `UPSTREAM_SYNC.md` documents the auto-mirror policy. `.github/workflows/upstream-sync.yml`
 preserves this directory (along with `.github/workflows/` and `UPSTREAM_SYNC.md`)
 across upstream merges, so an upstream update cannot overwrite these files.
+
+## Concurrent benchmark (2026-12-15)
+
+The same profile was also tested with 4 sites × 3 trials at concurrency 4:
+
+- 12 / 12 exits succeeded; every run solved a challenge and returned a clearance.
+- End-to-end wall time per solve (including container startup): mean 12.253s,
+  median 12.110s, min 10.594s, max 13.938s.
+- Sites: nopecha.com/demo/cloudflare, www.exitlag.com, esports.gg/guides/,
+  rustclash.com.
+- The reusable script is `benchmarks/cfsolve_bench.py`; the compact results are
+  `benchmarks/20261215-summary.json`.
