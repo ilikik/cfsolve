@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "captured_at": "2026-12-15",
+  "cfsolve_source_commit": "044267b64ebf52c35fd0e8d1779e701b4d8a45cc",
+  "reference_build": "f60d35ea941bf6cb",
+  "browser": {
+    "name": "Google Chrome",
+    "version": "158.0.8127.108",
+    "platform": "Windows",
+    "headed": true,
+    "navigator_webdriver": false
+  },
+  "network_profile": {
+    "engine": "chromium",
+    "transport_profile": "chrome_149",
+    "transport_platform": "linux"
+  },
+  "answers_generated_by": [
+    "cfsolve capture-proxy",
+    "cfsolve fill_profile",
+    "cfsolve build_profile"
+  ],
+  "validated_sites": [
+    "https://nopecha.com/demo/cloudflare",
+    "https://www.exitlag.com/"
+  ],
+  "validated_result": "request-based cfsolve cleared both challenge pages with HTTP 200 final pages",
+  "limitations": [
+    "transport is Chrome 149/Linux due to wreq-util 0.2.0; captured browser was Chrome 158 Windows",
+    "static base sections are from the old Chrome 149 profile; captures refreshed measured sections",
+    "answers depend on cfsolve's embedded reference build and must be recaptured if it changes",
+    "CSSOM measurement was not run",
+    "no cookies, capture sessions, or solve logs are included"
+  ]
+}

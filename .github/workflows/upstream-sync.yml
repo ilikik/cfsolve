@@ -11,6 +11,7 @@ on:
     paths:
       - ".github/workflows/upstream-sync.yml"
       - "UPSTREAM_SYNC.md"
+      - "chrome-profile/**"
 
 permissions:
   contents: write
@@ -31,7 +32,7 @@ jobs:
           fetch-depth: 0
           persist-credentials: true
 
-      - name: Mirror upstream and keep trusted automation workflows
+      - name: Mirror upstream and keep fork-trusted files
         env:
           UPSTREAM_REPO: https://github.com/chris124567/cfsolve.git
         run: |
@@ -65,21 +66,52 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          # Keep our own automation files trusted. Upstream workflow changes are
-          # still preserved in the snapshot tag, but not adopted on master.
-          TRUSTED_WORKFLOWS="$(mktemp -d)"
-          cp -a .github/workflows/. "$TRUSTED_WORKFLOWS"/
+          # These fork-owned paths are never overwritten or deleted by an
+          # upstream merge. The full upstream tree remains in upstream-snapshot.
+          TRUSTED_PATHS=()
+          for path in .github/workflows chrome-profile UPSTREAM_SYNC.md; do
+            if [ -e "$path" ]; then
+              TRUSTED_PATHS+=("$path")
+            fi
+          done
+          TRUSTED_TAR="$(mktemp)"
+          tar -cf "$TRUSTED_TAR" "${TRUSTED_PATHS[@]}"
 
-          git merge --no-ff --no-edit -X ours \
-            -m "Mirror upstream cfsolve ${SHORT} (${UPSTREAM_SHA})" "${UPSTREAM_SHA}"
-
-          rm -rf .github/workflows
-          mkdir -p .github/workflows
-          cp -a "$TRUSTED_WORKFLOWS"/. .github/workflows/
-          git add -A .github/workflows
-          if ! git diff --cached --quiet; then
-            git commit -m "Keep fork's trusted workflows"
+          MERGED=0
+          if git merge --no-ff --no-edit -X ours \
+            -m "Mirror upstream cfsolve ${SHORT} (${UPSTREAM_SHA})" "${UPSTREAM_SHA}"; then
+            MERGED=1
           fi
 
-          git push origin HEAD:refs/heads/master
+          # Resolve conflicts only inside fork-owned paths by restoring our
+          # copies. Any conflict elsewhere aborts safely instead of silently
+          # discarding upstream changes.
+          rm -rf -- "${TRUSTED_PATHS[@]}"
+          tar -xf "$TRUSTED_TAR" -C .
+          git add -A -- "${TRUSTED_PATHS[@]}"
+          if git rev-parse -q --verify MERGE_HEAD >/dev/null; then
+            if [ -n "$(git ls-files -u)" ]; then
+              echo "Unresolved merge conflicts outside trusted paths:" >&2
+              git ls-files -u >&2
+              git merge --abort
+              exit 1
+            fi
+            git commit -m "Mirror upstream cfsolve ${SHORT} (${UPSTREAM_SHA})"
+          else
+            if [ "$MERGED" -ne 1 ]; then
+              echo "Merge failed without leaving a merge state; aborting." >&2
+              exit 1
+            fi
+            if ! git diff --cached --quiet; then
+              git commit -m "Preserve fork-trusted files"
+            fi
+          fi
+
+          SYNC_TAG="mirror-snapshot/${UPSTREAM_SHA}"
+          if git rev-parse -q --verify "refs/tags/${SYNC_TAG}" >/dev/null; then
+            git push origin HEAD:refs/heads/master
+          else
+            git tag "${SYNC_TAG}" HEAD
+            git push --atomic origin HEAD:refs/heads/master "refs/tags/${SYNC_TAG}"
+          fi
           echo "Mirrored upstream ${SHORT} to master."
