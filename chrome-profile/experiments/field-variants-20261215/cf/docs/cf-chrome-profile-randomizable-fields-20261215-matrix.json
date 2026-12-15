@@ -1,0 +1,3960 @@
+{
+  "schema": 1,
+  "title": "cfsolve Chrome profile randomized fingerprint-field matrix (cumulative including experimental-pool stability)",
+  "generated_at": "2026-12-15T16:27:31+08:00",
+  "build": {
+    "cfsolve_source_commit": "044267b64ebf52c35fd0e8d1779e701b4d8a45cc",
+    "cfsolve_image": "cfsolve-latest",
+    "cfsolve_image_id": "sha256:f052146cf240273081ebaaedce64ac9ad960d02b7a6b4e539e4ec71e66eceb3f",
+    "answers_reference": "f60d35ea941bf6cb",
+    "baseline_profile_sha256": "48ba10423d699ecfef398414c94535880f9c6af10559535d418187d9974c8854",
+    "baseline_answer_sha256": {
+      "answers/answers.json": "08b11ed8626aed27c93705543ff92184ad081b4f0f246aa14e26bb484798f8f6",
+      "answers/challenge-page-answers.json": "08b11ed8626aed27c93705543ff92184ad081b4f0f246aa14e26bb484798f8f6"
+    },
+    "canonical_profile_unchanged_in_all_runs": true
+  },
+  "protocol": {
+    "screening_sites": [
+      "nopecha",
+      "exitlag"
+    ],
+    "screening_trials_per_site": 1,
+    "confirmation_sites": [
+      "nopecha",
+      "exitlag",
+      "esports",
+      "rustclash"
+    ],
+    "confirmation_trials_per_site": 2,
+    "timeout_seconds": 120.0,
+    "proxy": null,
+    "sequential": true,
+    "fresh_container_and_cookies_per_trial": true
+  },
+  "totals": {
+    "trials": 490,
+    "successes": 477,
+    "failures": 13
+  },
+  "experimental_stability_study": {
+    "seed": 6,
+    "groups": [
+      "experimental_random_stability",
+      "experimental_random_stability_retry01"
+    ],
+    "profiles": "5 seeded random experimental combinations plus 1 all-experimental profile",
+    "confirmation_trials_per_site": 3,
+    "result": "5/6 primary profiles passed 12/12; stability_random_01 had one infrastructure orchestrator-POST timeout at 10/11 confirmation; targeted retest of the same profile passed 12/12. No answer-level rejection occurred in this stability study."
+  },
+  "randomization_guidance": {
+    "fully_synchronized_safe_fields": {
+      "worker_navigator.hardwareConcurrency": {
+        "values": [
+          8,
+          12,
+          16
+        ]
+      },
+      "worker_navigator.deviceMemory": {
+        "values": [
+          4,
+          8
+        ],
+        "note": "16 individual confirmation had one network timeout, but combination dm16+hc16 passed 8/8; re-test 16 before automatic use."
+      },
+      "http_high_entropy.platformVersion": {
+        "values": [
+          "10.0.0",
+          "15.0.0"
+        ]
+      },
+      "http_high_entropy.architecture": {
+        "values": [
+          "x86",
+          "arm"
+        ]
+      },
+      "http_high_entropy.bitness": {
+        "values": [
+          "32",
+          "64"
+        ]
+      },
+      "http_build_version": {
+        "values": [
+          "158.0.8127.109",
+          "158.0.8127.100"
+        ]
+      },
+      "connection": {
+        "values": [
+          "3g",
+          "2g"
+        ]
+      },
+      "http_brands": {
+        "values": [
+          "alternate GREASE/order variant"
+        ]
+      }
+    },
+    "diagnostic_candidates_that_passed": {
+      "browser_viewport": {
+        "values": [
+          "1366x768",
+          "1920x1080"
+        ]
+      },
+      "interaction": {
+        "values": [
+          "device_pixel_ratio=2",
+          "touch=true"
+        ]
+      },
+      "worker_navigator.platform": {
+        "values": [
+          "Linux x86_64 (worker-only)"
+        ]
+      },
+      "http_platform_partial": {
+        "values": [
+          "Windows->Linux without changing User-Agent"
+        ]
+      },
+      "transport": {
+        "values": [
+          "platform=windows",
+          "profile=chrome_146"
+        ]
+      },
+      "mega_combination": {
+        "variants": [
+          "mega_windows_combo",
+          "mega_linux_combo"
+        ]
+      },
+      "experimental_random_stability": {
+        "variants": [
+          "stability_all_experimental",
+          "stability_random_01..05"
+        ],
+        "note": "One infrastructure timeout; targeted retest passed. No answer-level rejection."
+      },
+      "first_round_replay": {
+        "variants": [
+          "graphics_rtx_4090",
+          "fonts_remove_one",
+          "environment_permission_default",
+          "combo_passed_fields"
+        ]
+      }
+    },
+    "failed_or_do_not_randomize": [
+      "http_identity Chrome major versions 149 and 146",
+      "locale_intl en-US",
+      "worker_navigator_extra languages=en-US",
+      "full Windows->Linux OS bundle including User-Agent change",
+      "deviceMemory=16 single-factor: one network timeout; pass in dm16+hc16 combination only"
+    ],
+    "tested_combinations": [
+      "worker_combo_dm8_hc8",
+      "worker_combo_dm4_hc12",
+      "worker_combo_dm16_hc16",
+      "safe_combo_x86_32",
+      "safe_combo_arm_64",
+      "mega_windows_combo",
+      "mega_linux_combo",
+      "experimental_random_stability"
+    ],
+    "untested": [
+      "other transport profiles/platforms",
+      "deviceMemory=32",
+      "other locale/timezone",
+      "more OS bundles",
+      "more random seeds/profiles"
+    ]
+  },
+  "groups": [
+    {
+      "group": "http_identity",
+      "raw_group": "http_identity",
+      "retest_of": null,
+      "protocol_confirmation_trials_per_site": 2,
+      "runtime_summary": "cf/runtime/chrome-profile-field-variants/http_identity-20261215-1427.json",
+      "control": {
+        "passed": true,
+        "screening": {
+          "passed": 2,
+          "total": 2,
+          "mean_duration_seconds": 8.28
+        },
+        "failures": []
+      },
+      "variants": [
+        {
+          "id": "http_ua_149",
+          "group": "http_identity",
+          "description": "HTTP identity bundle targeting Chrome 149.0.0.0",
+          "target": {
+            "major": 149
+          },
+          "diagnostic": false,
+          "dependency_status": null,
+          "classification": "failed",
+          "mutations": [
+            {
+              "file": "chrome-149-linux.json",
+              "path": "transport.headers.User-Agent"
+            },
+            {
+              "file": "chrome-149-linux.json",
+              "path": "transport.headers.sec-ch-ua"
+            },
+            {
+              "file": "chrome-149-linux.json",
+              "path": "transport.headers.sec-ch-ua-full-version"
+            },
+            {
+              "file": "chrome-149-linux.json",
+              "path": "transport.headers.sec-ch-ua-full-version-list"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "navigator.userAgent"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "probes.12.fields._69d702bb50af44a7d6150c8c.brands[0].version"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "probes.12.fields._69d702bb50af44a7d6150c8c.brands[2].version"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "probes.12.fields._69d702bb50af44a7d6150c8c.fullVersionList[0].version"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "probes.12.fields._69d702bb50af44a7d6150c8c.fullVersionList[2].version"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "navigator.userAgent"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "probes.12.fields._69d702bb50af44a7d6150c8c.brands[0].version"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "probes.12.fields._69d702bb50af44a7d6150c8c.brands[2].version"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "probes.12.fields._69d702bb50af44a7d6150c8c.fullVersionList[0].version"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "probes.12.fields._69d702bb50af44a7d6150c8c.fullVersionList[2].version"
+            }
+          ],
+          "mutation_count": 14,
+          "screening": {
+            "passed": 0,
+            "total": 2,
+            "mean_duration_seconds": 7.36
+          },
+          "confirmation": {
+            "passed": 0,
+            "total": 0,
+            "mean_duration_seconds": null
+          },
+          "failures": [
+            {
+              "site": "nopecha",
+              "stage": "screening",
+              "trial": 0,
+              "outcome": "failure",
+              "failure_stage": "third_response_failed",
+              "duration_seconds": 7.562
+            },
+            {
+              "site": "exitlag",
+              "stage": "screening",
+              "trial": 0,
+              "outcome": "failure",
+              "failure_stage": "third_response_failed",
+              "duration_seconds": 7.157
+            }
+          ],
+          "runtime_summary": "cf/runtime/chrome-profile-field-variants/http_identity-20261215-1427.json"
+        },
+        {
+          "id": "http_ua_146",
+          "group": "http_identity",
+          "description": "HTTP identity bundle targeting Chrome 146.0.0.0",
+          "target": {
+            "major": 146
+          },
+          "diagnostic": false,
+          "dependency_status": null,
+          "classification": "failed",
+          "mutations": [
+            {
+              "file": "chrome-149-linux.json",
+              "path": "transport.headers.User-Agent"
+            },
+            {
+              "file": "chrome-149-linux.json",
+              "path": "transport.headers.sec-ch-ua"
+            },
+            {
+              "file": "chrome-149-linux.json",
+              "path": "transport.headers.sec-ch-ua-full-version"
+            },
+            {
+              "file": "chrome-149-linux.json",
+              "path": "transport.headers.sec-ch-ua-full-version-list"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "navigator.userAgent"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "probes.12.fields._69d702bb50af44a7d6150c8c.brands[0].version"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "probes.12.fields._69d702bb50af44a7d6150c8c.brands[2].version"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "probes.12.fields._69d702bb50af44a7d6150c8c.fullVersionList[0].version"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "probes.12.fields._69d702bb50af44a7d6150c8c.fullVersionList[2].version"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "navigator.userAgent"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "probes.12.fields._69d702bb50af44a7d6150c8c.brands[0].version"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "probes.12.fields._69d702bb50af44a7d6150c8c.brands[2].version"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "probes.12.fields._69d702bb50af44a7d6150c8c.fullVersionList[0].version"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "probes.12.fields._69d702bb50af44a7d6150c8c.fullVersionList[2].version"
+            }
+          ],
+          "mutation_count": 14,
+          "screening": {
+            "passed": 0,
+            "total": 2,
+            "mean_duration_seconds": 7.45
+          },
+          "confirmation": {
+            "passed": 0,
+            "total": 0,
+            "mean_duration_seconds": null
+          },
+          "failures": [
+            {
+              "site": "nopecha",
+              "stage": "screening",
+              "trial": 0,
+              "outcome": "failure",
+              "failure_stage": "third_response_failed",
+              "duration_seconds": 7.5
+            },
+            {
+              "site": "exitlag",
+              "stage": "screening",
+              "trial": 0,
+              "outcome": "failure",
+              "failure_stage": "third_response_failed",
+              "duration_seconds": 7.406
+            }
+          ],
+          "runtime_summary": "cf/runtime/chrome-profile-field-variants/http_identity-20261215-1427.json"
+        }
+      ]
+    },
+    {
+      "group": "http_high_entropy_expansion",
+      "raw_group": "http_high_entropy_expansion",
+      "retest_of": null,
+      "protocol_confirmation_trials_per_site": 2,
+      "runtime_summary": "cf/runtime/chrome-profile-field-variants/http_high_entropy_expansion-20261215-1540.json",
+      "control": {
+        "passed": true,
+        "screening": {
+          "passed": 2,
+          "total": 2,
+          "mean_duration_seconds": 8.3
+        },
+        "failures": []
+      },
+      "variants": [
+        {
+          "id": "http_platform_version_15",
+          "group": "http_high_entropy_expansion",
+          "description": "high-entropy client hint platformVersion=15.0.0 synchronized across HTTP and answers",
+          "target": {
+            "field": "platformVersion",
+            "value": "15.0.0"
+          },
+          "diagnostic": false,
+          "dependency_status": null,
+          "classification": "safe",
+          "mutations": [
+            {
+              "file": "chrome-149-linux.json",
+              "path": "transport.headers.sec-ch-ua-platform-version"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "probes.12.fields._69d702bb50af44a7d6150c8c.platformVersion"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "probes.12.fields._69d702bb50af44a7d6150c8c.platformVersion"
+            }
+          ],
+          "mutation_count": 3,
+          "screening": {
+            "passed": 2,
+            "total": 2,
+            "mean_duration_seconds": 8.27
+          },
+          "confirmation": {
+            "passed": 8,
+            "total": 8,
+            "mean_duration_seconds": 7.68
+          },
+          "failures": [],
+          "runtime_summary": "cf/runtime/chrome-profile-field-variants/http_high_entropy_expansion-20261215-1540.json"
+        },
+        {
+          "id": "http_platform_version_10",
+          "group": "http_high_entropy_expansion",
+          "description": "high-entropy client hint platformVersion=10.0.0 synchronized across HTTP and answers",
+          "target": {
+            "field": "platformVersion",
+            "value": "10.0.0"
+          },
+          "diagnostic": false,
+          "dependency_status": null,
+          "classification": "safe",
+          "mutations": [
+            {
+              "file": "chrome-149-linux.json",
+              "path": "transport.headers.sec-ch-ua-platform-version"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "probes.12.fields._69d702bb50af44a7d6150c8c.platformVersion"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "probes.12.fields._69d702bb50af44a7d6150c8c.platformVersion"
+            }
+          ],
+          "mutation_count": 3,
+          "screening": {
+            "passed": 2,
+            "total": 2,
+            "mean_duration_seconds": 8.06
+          },
+          "confirmation": {
+            "passed": 8,
+            "total": 8,
+            "mean_duration_seconds": 7.86
+          },
+          "failures": [],
+          "runtime_summary": "cf/runtime/chrome-profile-field-variants/http_high_entropy_expansion-20261215-1540.json"
+        },
+        {
+          "id": "http_architecture_arm",
+          "group": "http_high_entropy_expansion",
+          "description": "high-entropy client hint architecture=arm synchronized across HTTP and answers",
+          "target": {
+            "field": "architecture",
+            "value": "arm"
+          },
+          "diagnostic": false,
+          "dependency_status": null,
+          "classification": "safe",
+          "mutations": [
+            {
+              "file": "chrome-149-linux.json",
+              "path": "transport.headers.sec-ch-ua-arch"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "probes.12.fields._69d702bb50af44a7d6150c8c.architecture"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "probes.12.fields._69d702bb50af44a7d6150c8c.architecture"
+            }
+          ],
+          "mutation_count": 3,
+          "screening": {
+            "passed": 2,
+            "total": 2,
+            "mean_duration_seconds": 7.73
+          },
+          "confirmation": {
+            "passed": 8,
+            "total": 8,
+            "mean_duration_seconds": 8.21
+          },
+          "failures": [],
+          "runtime_summary": "cf/runtime/chrome-profile-field-variants/http_high_entropy_expansion-20261215-1540.json"
+        },
+        {
+          "id": "http_bitness_32",
+          "group": "http_high_entropy_expansion",
+          "description": "high-entropy client hint bitness=32 synchronized across HTTP and answers",
+          "target": {
+            "field": "bitness",
+            "value": "32"
+          },
+          "diagnostic": false,
+          "dependency_status": null,
+          "classification": "safe",
+          "mutations": [
+            {
+              "file": "chrome-149-linux.json",
+              "path": "transport.headers.sec-ch-ua-bitness"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "probes.12.fields._69d702bb50af44a7d6150c8c.bitness"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "probes.12.fields._69d702bb50af44a7d6150c8c.bitness"
+            }
+          ],
+          "mutation_count": 3,
+          "screening": {
+            "passed": 2,
+            "total": 2,
+            "mean_duration_seconds": 7.88
+          },
+          "confirmation": {
+            "passed": 8,
+            "total": 8,
+            "mean_duration_seconds": 7.71
+          },
+          "failures": [],
+          "runtime_summary": "cf/runtime/chrome-profile-field-variants/http_high_entropy_expansion-20261215-1540.json"
+        }
+      ]
+    },
+    {
+      "group": "http_build_version_expansion",
+      "raw_group": "http_build_version_expansion",
+      "retest_of": null,
+      "protocol_confirmation_trials_per_site": 2,
+      "runtime_summary": "cf/runtime/chrome-profile-field-variants/http_build_version_expansion-20261215-1640.json",
+      "control": {
+        "passed": true,
+        "screening": {
+          "passed": 2,
+          "total": 2,
+          "mean_duration_seconds": 8.51
+        },
+        "failures": []
+      },
+      "variants": [
+        {
+          "id": "http_build_158_8127_109",
+          "group": "http_build_version_expansion",
+          "description": "Chrome build version 158.0.8127.109 synchronized across HTTP and high-entropy answers",
+          "target": {
+            "full_version": "158.0.8127.109"
+          },
+          "diagnostic": false,
+          "dependency_status": null,
+          "classification": "safe",
+          "mutations": [
+            {
+              "file": "answers/answers.json",
+              "path": "probes.12.fields._69d702bb50af44a7d6150c8c.fullVersionList[0].version"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "probes.12.fields._69d702bb50af44a7d6150c8c.fullVersionList[2].version"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "probes.12.fields._69d702bb50af44a7d6150c8c.fullVersionList[0].version"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "probes.12.fields._69d702bb50af44a7d6150c8c.fullVersionList[2].version"
+            },
+            {
+              "file": "chrome-149-linux.json",
+              "path": "transport.headers.sec-ch-ua-full-version"
+            },
+            {
+              "file": "chrome-149-linux.json",
+              "path": "transport.headers.sec-ch-ua-full-version-list"
+            }
+          ],
+          "mutation_count": 6,
+          "screening": {
+            "passed": 2,
+            "total": 2,
+            "mean_duration_seconds": 8.8
+          },
+          "confirmation": {
+            "passed": 8,
+            "total": 8,
+            "mean_duration_seconds": 8.78
+          },
+          "failures": [],
+          "runtime_summary": "cf/runtime/chrome-profile-field-variants/http_build_version_expansion-20261215-1640.json"
+        },
+        {
+          "id": "http_build_158_8127_100",
+          "group": "http_build_version_expansion",
+          "description": "Chrome build version 158.0.8127.100 synchronized across HTTP and high-entropy answers",
+          "target": {
+            "full_version": "158.0.8127.100"
+          },
+          "diagnostic": false,
+          "dependency_status": null,
+          "classification": "safe",
+          "mutations": [
+            {
+              "file": "answers/answers.json",
+              "path": "probes.12.fields._69d702bb50af44a7d6150c8c.fullVersionList[0].version"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "probes.12.fields._69d702bb50af44a7d6150c8c.fullVersionList[2].version"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "probes.12.fields._69d702bb50af44a7d6150c8c.fullVersionList[0].version"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "probes.12.fields._69d702bb50af44a7d6150c8c.fullVersionList[2].version"
+            },
+            {
+              "file": "chrome-149-linux.json",
+              "path": "transport.headers.sec-ch-ua-full-version"
+            },
+            {
+              "file": "chrome-149-linux.json",
+              "path": "transport.headers.sec-ch-ua-full-version-list"
+            }
+          ],
+          "mutation_count": 6,
+          "screening": {
+            "passed": 2,
+            "total": 2,
+            "mean_duration_seconds": 8.45
+          },
+          "confirmation": {
+            "passed": 8,
+            "total": 8,
+            "mean_duration_seconds": 9.37
+          },
+          "failures": [],
+          "runtime_summary": "cf/runtime/chrome-profile-field-variants/http_build_version_expansion-20261215-1640.json"
+        }
+      ]
+    },
+    {
+      "group": "http_brand_grease_expansion",
+      "raw_group": "http_brand_grease_expansion",
+      "retest_of": null,
+      "protocol_confirmation_trials_per_site": 2,
+      "runtime_summary": "cf/runtime/chrome-profile-field-variants/http_brand_grease_expansion-20261215-1655.json",
+      "control": {
+        "passed": true,
+        "screening": {
+          "passed": 2,
+          "total": 2,
+          "mean_duration_seconds": 7.67
+        },
+        "failures": []
+      },
+      "variants": [
+        {
+          "id": "http_brand_grease_alt",
+          "group": "http_brand_grease_expansion",
+          "description": "alternate Chrome brand order and GREASE brand synchronized across HTTP and high-entropy answers",
+          "target": {},
+          "diagnostic": false,
+          "dependency_status": null,
+          "classification": "safe",
+          "mutations": [
+            {
+              "file": "answers/answers.json",
+              "path": "probes.12.fields._69d702bb50af44a7d6150c8c.brands"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "probes.12.fields._69d702bb50af44a7d6150c8c.fullVersionList"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "probes.12.fields._69d702bb50af44a7d6150c8c.brands"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "probes.12.fields._69d702bb50af44a7d6150c8c.fullVersionList"
+            },
+            {
+              "file": "chrome-149-linux.json",
+              "path": "transport.headers.sec-ch-ua"
+            },
+            {
+              "file": "chrome-149-linux.json",
+              "path": "transport.headers.sec-ch-ua-full-version-list"
+            }
+          ],
+          "mutation_count": 6,
+          "screening": {
+            "passed": 2,
+            "total": 2,
+            "mean_duration_seconds": 7.55
+          },
+          "confirmation": {
+            "passed": 8,
+            "total": 8,
+            "mean_duration_seconds": 7.63
+          },
+          "failures": [],
+          "runtime_summary": "cf/runtime/chrome-profile-field-variants/http_brand_grease_expansion-20261215-1655.json"
+        }
+      ]
+    },
+    {
+      "group": "http_platform_expansion",
+      "raw_group": "http_platform_expansion",
+      "retest_of": null,
+      "protocol_confirmation_trials_per_site": 2,
+      "runtime_summary": "cf/runtime/chrome-profile-field-variants/http_platform_expansion-20261215-1655.json",
+      "control": {
+        "passed": true,
+        "screening": {
+          "passed": 2,
+          "total": 2,
+          "mean_duration_seconds": 7.84
+        },
+        "failures": []
+      },
+      "variants": [
+        {
+          "id": "http_platform_linux",
+          "group": "http_platform_expansion",
+          "description": "Windows to Linux platform bundle",
+          "target": {
+            "update_user_agent": true
+          },
+          "diagnostic": true,
+          "dependency_status": "os_bundle_leaves_windows_gpu_font_answers",
+          "classification": "failed",
+          "mutations": [
+            {
+              "file": "answers/answers.json",
+              "path": "probes.12.fields._69d702bb50af44a7d6150c8c.platform"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "probes.12.fields._69d702bb50af44a7d6150c8c.platformVersion"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "navigator.platform"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "navigator.userAgent"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "probes.12.fields._69d702bb50af44a7d6150c8c.platform"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "probes.12.fields._69d702bb50af44a7d6150c8c.platformVersion"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "navigator.platform"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "navigator.userAgent"
+            },
+            {
+              "file": "chrome-149-linux.json",
+              "path": "transport.headers.sec-ch-ua-platform"
+            },
+            {
+              "file": "chrome-149-linux.json",
+              "path": "transport.headers.sec-ch-ua-platform-version"
+            },
+            {
+              "file": "chrome-149-linux.json",
+              "path": "transport.headers.User-Agent"
+            },
+            {
+              "file": "chrome-149-linux.json",
+              "path": "second.facts.navigator.platform"
+            }
+          ],
+          "mutation_count": 12,
+          "screening": {
+            "passed": 0,
+            "total": 2,
+            "mean_duration_seconds": 6.53
+          },
+          "confirmation": {
+            "passed": 0,
+            "total": 0,
+            "mean_duration_seconds": null
+          },
+          "failures": [
+            {
+              "site": "nopecha",
+              "stage": "screening",
+              "trial": 0,
+              "outcome": "failure",
+              "failure_stage": "third_response_failed",
+              "duration_seconds": 6.438
+            },
+            {
+              "site": "exitlag",
+              "stage": "screening",
+              "trial": 0,
+              "outcome": "failure",
+              "failure_stage": "third_response_failed",
+              "duration_seconds": 6.625
+            }
+          ],
+          "runtime_summary": "cf/runtime/chrome-profile-field-variants/http_platform_expansion-20261215-1655.json"
+        },
+        {
+          "id": "http_platform_linux_no_ua",
+          "group": "http_platform_expansion",
+          "description": "Windows to Linux platform bundle without changing the reduced User-Agent",
+          "target": {
+            "update_user_agent": false
+          },
+          "diagnostic": true,
+          "dependency_status": "os_bundle_leaves_windows_gpu_font_answers",
+          "classification": "safe",
+          "mutations": [
+            {
+              "file": "answers/answers.json",
+              "path": "probes.12.fields._69d702bb50af44a7d6150c8c.platform"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "probes.12.fields._69d702bb50af44a7d6150c8c.platformVersion"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "navigator.platform"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "probes.12.fields._69d702bb50af44a7d6150c8c.platform"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "probes.12.fields._69d702bb50af44a7d6150c8c.platformVersion"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "navigator.platform"
+            },
+            {
+              "file": "chrome-149-linux.json",
+              "path": "transport.headers.sec-ch-ua-platform"
+            },
+            {
+              "file": "chrome-149-linux.json",
+              "path": "transport.headers.sec-ch-ua-platform-version"
+            },
+            {
+              "file": "chrome-149-linux.json",
+              "path": "second.facts.navigator.platform"
+            }
+          ],
+          "mutation_count": 9,
+          "screening": {
+            "passed": 2,
+            "total": 2,
+            "mean_duration_seconds": 7.64
+          },
+          "confirmation": {
+            "passed": 8,
+            "total": 8,
+            "mean_duration_seconds": 8.0
+          },
+          "failures": [],
+          "runtime_summary": "cf/runtime/chrome-profile-field-variants/http_platform_expansion-20261215-1655.json"
+        }
+      ]
+    },
+    {
+      "group": "worker_navigator",
+      "raw_group": "worker_navigator",
+      "retest_of": null,
+      "protocol_confirmation_trials_per_site": 2,
+      "runtime_summary": "cf/runtime/chrome-profile-field-variants/worker_navigator-20261215-1435.json",
+      "control": {
+        "passed": true,
+        "screening": {
+          "passed": 2,
+          "total": 2,
+          "mean_duration_seconds": 8.1
+        },
+        "failures": []
+      },
+      "variants": [
+        {
+          "id": "nav_hardwareconcurrency_8",
+          "group": "worker_navigator",
+          "description": "worker navigator hardwareConcurrency=8 synchronized into profile facts and answers",
+          "target": {
+            "field": "hardwareConcurrency",
+            "value": 8
+          },
+          "diagnostic": false,
+          "dependency_status": null,
+          "classification": "unstable",
+          "mutations": [
+            {
+              "file": "chrome-149-linux.json",
+              "path": "second.facts.navigator.hardwareConcurrency"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "navigator.hardwareConcurrency"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "navigator.hardwareConcurrency"
+            }
+          ],
+          "mutation_count": 3,
+          "screening": {
+            "passed": 2,
+            "total": 2,
+            "mean_duration_seconds": 9.48
+          },
+          "confirmation": {
+            "passed": 3,
+            "total": 4,
+            "mean_duration_seconds": 15.53
+          },
+          "failures": [
+            {
+              "site": "exitlag",
+              "stage": "confirmation",
+              "trial": 1,
+              "outcome": "failure",
+              "failure_stage": "second_response_failed",
+              "duration_seconds": 37.188
+            }
+          ],
+          "runtime_summary": "cf/runtime/chrome-profile-field-variants/worker_navigator-20261215-1435.json"
+        },
+        {
+          "id": "nav_devicememory_8",
+          "group": "worker_navigator",
+          "description": "worker navigator deviceMemory=8 synchronized into profile facts and answers",
+          "target": {
+            "field": "deviceMemory",
+            "value": 8
+          },
+          "diagnostic": false,
+          "dependency_status": null,
+          "classification": "safe",
+          "mutations": [
+            {
+              "file": "chrome-149-linux.json",
+              "path": "second.facts.navigator.deviceMemory"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "navigator.deviceMemory"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "navigator.deviceMemory"
+            }
+          ],
+          "mutation_count": 3,
+          "screening": {
+            "passed": 2,
+            "total": 2,
+            "mean_duration_seconds": 9.67
+          },
+          "confirmation": {
+            "passed": 8,
+            "total": 8,
+            "mean_duration_seconds": 8.46
+          },
+          "failures": [],
+          "runtime_summary": "cf/runtime/chrome-profile-field-variants/worker_navigator-20261215-1435.json"
+        }
+      ]
+    },
+    {
+      "group": "worker_navigator_expansion",
+      "raw_group": "worker_navigator_expansion",
+      "retest_of": null,
+      "protocol_confirmation_trials_per_site": 2,
+      "runtime_summary": "cf/runtime/chrome-profile-field-variants/worker_navigator_expansion-20261215-1535.json",
+      "control": {
+        "passed": true,
+        "screening": {
+          "passed": 2,
+          "total": 2,
+          "mean_duration_seconds": 8.16
+        },
+        "failures": []
+      },
+      "variants": [
+        {
+          "id": "nav_hardwareconcurrency_8_retest",
+          "group": "worker_navigator_expansion",
+          "description": "worker navigator hardwareConcurrency=8 expansion variant",
+          "target": {
+            "field": "hardwareConcurrency",
+            "value": 8
+          },
+          "diagnostic": false,
+          "dependency_status": null,
+          "classification": "safe",
+          "mutations": [
+            {
+              "file": "chrome-149-linux.json",
+              "path": "second.facts.navigator.hardwareConcurrency"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "navigator.hardwareConcurrency"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "navigator.hardwareConcurrency"
+            }
+          ],
+          "mutation_count": 3,
+          "screening": {
+            "passed": 2,
+            "total": 2,
+            "mean_duration_seconds": 7.52
+          },
+          "confirmation": {
+            "passed": 8,
+            "total": 8,
+            "mean_duration_seconds": 8.43
+          },
+          "failures": [],
+          "runtime_summary": "cf/runtime/chrome-profile-field-variants/worker_navigator_expansion-20261215-1535.json"
+        },
+        {
+          "id": "nav_hardwareconcurrency_12",
+          "group": "worker_navigator_expansion",
+          "description": "worker navigator hardwareConcurrency=12 expansion variant",
+          "target": {
+            "field": "hardwareConcurrency",
+            "value": 12
+          },
+          "diagnostic": false,
+          "dependency_status": null,
+          "classification": "safe",
+          "mutations": [
+            {
+              "file": "answers/answers.json",
+              "path": "navigator.hardwareConcurrency"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "navigator.hardwareConcurrency"
+            }
+          ],
+          "mutation_count": 2,
+          "screening": {
+            "passed": 2,
+            "total": 2,
+            "mean_duration_seconds": 8.95
+          },
+          "confirmation": {
+            "passed": 8,
+            "total": 8,
+            "mean_duration_seconds": 8.48
+          },
+          "failures": [],
+          "runtime_summary": "cf/runtime/chrome-profile-field-variants/worker_navigator_expansion-20261215-1535.json"
+        },
+        {
+          "id": "nav_hardwareconcurrency_16",
+          "group": "worker_navigator_expansion",
+          "description": "worker navigator hardwareConcurrency=16 expansion variant",
+          "target": {
+            "field": "hardwareConcurrency",
+            "value": 16
+          },
+          "diagnostic": false,
+          "dependency_status": null,
+          "classification": "safe",
+          "mutations": [
+            {
+              "file": "chrome-149-linux.json",
+              "path": "second.facts.navigator.hardwareConcurrency"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "navigator.hardwareConcurrency"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "navigator.hardwareConcurrency"
+            }
+          ],
+          "mutation_count": 3,
+          "screening": {
+            "passed": 2,
+            "total": 2,
+            "mean_duration_seconds": 8.29
+          },
+          "confirmation": {
+            "passed": 8,
+            "total": 8,
+            "mean_duration_seconds": 8.12
+          },
+          "failures": [],
+          "runtime_summary": "cf/runtime/chrome-profile-field-variants/worker_navigator_expansion-20261215-1535.json"
+        },
+        {
+          "id": "nav_devicememory_4",
+          "group": "worker_navigator_expansion",
+          "description": "worker navigator deviceMemory=4 expansion variant",
+          "target": {
+            "field": "deviceMemory",
+            "value": 4
+          },
+          "diagnostic": false,
+          "dependency_status": null,
+          "classification": "safe",
+          "mutations": [
+            {
+              "file": "chrome-149-linux.json",
+              "path": "second.facts.navigator.deviceMemory"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "navigator.deviceMemory"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "navigator.deviceMemory"
+            }
+          ],
+          "mutation_count": 3,
+          "screening": {
+            "passed": 2,
+            "total": 2,
+            "mean_duration_seconds": 7.95
+          },
+          "confirmation": {
+            "passed": 8,
+            "total": 8,
+            "mean_duration_seconds": 8.45
+          },
+          "failures": [],
+          "runtime_summary": "cf/runtime/chrome-profile-field-variants/worker_navigator_expansion-20261215-1535.json"
+        },
+        {
+          "id": "nav_devicememory_16",
+          "group": "worker_navigator_expansion",
+          "description": "worker navigator deviceMemory=16 expansion variant",
+          "target": {
+            "field": "deviceMemory",
+            "value": 16
+          },
+          "diagnostic": false,
+          "dependency_status": null,
+          "classification": "unstable",
+          "mutations": [
+            {
+              "file": "chrome-149-linux.json",
+              "path": "second.facts.navigator.deviceMemory"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "navigator.deviceMemory"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "navigator.deviceMemory"
+            }
+          ],
+          "mutation_count": 3,
+          "screening": {
+            "passed": 2,
+            "total": 2,
+            "mean_duration_seconds": 7.79
+          },
+          "confirmation": {
+            "passed": 4,
+            "total": 5,
+            "mean_duration_seconds": 13.61
+          },
+          "failures": [
+            {
+              "site": "esports",
+              "stage": "confirmation",
+              "trial": 0,
+              "outcome": "failure",
+              "failure_stage": "third_response_failed",
+              "duration_seconds": 36.921
+            }
+          ],
+          "runtime_summary": "cf/runtime/chrome-profile-field-variants/worker_navigator_expansion-20261215-1535.json"
+        }
+      ]
+    },
+    {
+      "group": "worker_navigator_combination",
+      "raw_group": "worker_navigator_combination",
+      "retest_of": null,
+      "protocol_confirmation_trials_per_site": 2,
+      "runtime_summary": "cf/runtime/chrome-profile-field-variants/worker_navigator_combination-20261215-1555.json",
+      "control": {
+        "passed": true,
+        "screening": {
+          "passed": 2,
+          "total": 2,
+          "mean_duration_seconds": 7.92
+        },
+        "failures": []
+      },
+      "variants": [
+        {
+          "id": "worker_combo_dm8_hc8",
+          "group": "worker_navigator_combination",
+          "description": "worker navigator combination: deviceMemory=8, hardwareConcurrency=8",
+          "target": {
+            "operations": [
+              {
+                "kind": "navigator",
+                "target": {
+                  "field": "deviceMemory",
+                  "value": 8
+                }
+              },
+              {
+                "kind": "navigator",
+                "target": {
+                  "field": "hardwareConcurrency",
+                  "value": 8
+                }
+              }
+            ]
+          },
+          "diagnostic": false,
+          "dependency_status": null,
+          "classification": "safe",
+          "mutations": [
+            {
+              "file": "chrome-149-linux.json",
+              "path": "second.facts.navigator.deviceMemory"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "navigator.deviceMemory"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "navigator.deviceMemory"
+            },
+            {
+              "file": "chrome-149-linux.json",
+              "path": "second.facts.navigator.hardwareConcurrency"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "navigator.hardwareConcurrency"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "navigator.hardwareConcurrency"
+            }
+          ],
+          "mutation_count": 6,
+          "screening": {
+            "passed": 2,
+            "total": 2,
+            "mean_duration_seconds": 7.62
+          },
+          "confirmation": {
+            "passed": 8,
+            "total": 8,
+            "mean_duration_seconds": 7.88
+          },
+          "failures": [],
+          "runtime_summary": "cf/runtime/chrome-profile-field-variants/worker_navigator_combination-20261215-1555.json"
+        },
+        {
+          "id": "worker_combo_dm4_hc12",
+          "group": "worker_navigator_combination",
+          "description": "worker navigator combination: deviceMemory=4, hardwareConcurrency=12",
+          "target": {
+            "operations": [
+              {
+                "kind": "navigator",
+                "target": {
+                  "field": "deviceMemory",
+                  "value": 4
+                }
+              },
+              {
+                "kind": "navigator",
+                "target": {
+                  "field": "hardwareConcurrency",
+                  "value": 12
+                }
+              }
+            ]
+          },
+          "diagnostic": false,
+          "dependency_status": null,
+          "classification": "safe",
+          "mutations": [
+            {
+              "file": "chrome-149-linux.json",
+              "path": "second.facts.navigator.deviceMemory"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "navigator.deviceMemory"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "navigator.deviceMemory"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "navigator.hardwareConcurrency"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "navigator.hardwareConcurrency"
+            }
+          ],
+          "mutation_count": 5,
+          "screening": {
+            "passed": 2,
+            "total": 2,
+            "mean_duration_seconds": 7.98
+          },
+          "confirmation": {
+            "passed": 8,
+            "total": 8,
+            "mean_duration_seconds": 8.0
+          },
+          "failures": [],
+          "runtime_summary": "cf/runtime/chrome-profile-field-variants/worker_navigator_combination-20261215-1555.json"
+        },
+        {
+          "id": "worker_combo_dm16_hc16",
+          "group": "worker_navigator_combination",
+          "description": "worker navigator combination: deviceMemory=16, hardwareConcurrency=16",
+          "target": {
+            "operations": [
+              {
+                "kind": "navigator",
+                "target": {
+                  "field": "deviceMemory",
+                  "value": 16
+                }
+              },
+              {
+                "kind": "navigator",
+                "target": {
+                  "field": "hardwareConcurrency",
+                  "value": 16
+                }
+              }
+            ]
+          },
+          "diagnostic": false,
+          "dependency_status": null,
+          "classification": "safe",
+          "mutations": [
+            {
+              "file": "chrome-149-linux.json",
+              "path": "second.facts.navigator.deviceMemory"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "navigator.deviceMemory"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "navigator.deviceMemory"
+            },
+            {
+              "file": "chrome-149-linux.json",
+              "path": "second.facts.navigator.hardwareConcurrency"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "navigator.hardwareConcurrency"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "navigator.hardwareConcurrency"
+            }
+          ],
+          "mutation_count": 6,
+          "screening": {
+            "passed": 2,
+            "total": 2,
+            "mean_duration_seconds": 11.76
+          },
+          "confirmation": {
+            "passed": 8,
+            "total": 8,
+            "mean_duration_seconds": 7.8
+          },
+          "failures": [],
+          "runtime_summary": "cf/runtime/chrome-profile-field-variants/worker_navigator_combination-20261215-1555.json"
+        }
+      ]
+    },
+    {
+      "group": "worker_navigator_extra_expansion",
+      "raw_group": "worker_navigator_extra_expansion",
+      "retest_of": null,
+      "protocol_confirmation_trials_per_site": 2,
+      "runtime_summary": "cf/runtime/chrome-profile-field-variants/worker_navigator_extra_expansion-20261215-1655.json",
+      "control": {
+        "passed": true,
+        "screening": {
+          "passed": 2,
+          "total": 2,
+          "mean_duration_seconds": 9.64
+        },
+        "failures": []
+      },
+      "variants": [
+        {
+          "id": "worker_platform_linux",
+          "group": "worker_navigator_extra_expansion",
+          "description": "worker navigator platform=Linux x86_64 only",
+          "target": {
+            "field": "platform",
+            "value": "Linux x86_64"
+          },
+          "diagnostic": true,
+          "dependency_status": "worker_only_not_synced_with_main_navigator",
+          "classification": "safe",
+          "mutations": [
+            {
+              "file": "chrome-149-linux.json",
+              "path": "second.facts.navigator.platform"
+            }
+          ],
+          "mutation_count": 1,
+          "screening": {
+            "passed": 2,
+            "total": 2,
+            "mean_duration_seconds": 7.98
+          },
+          "confirmation": {
+            "passed": 8,
+            "total": 8,
+            "mean_duration_seconds": 8.65
+          },
+          "failures": [],
+          "runtime_summary": "cf/runtime/chrome-profile-field-variants/worker_navigator_extra_expansion-20261215-1655.json"
+        },
+        {
+          "id": "worker_languages_en",
+          "group": "worker_navigator_extra_expansion",
+          "description": "worker navigator languages=['en-US', 'en'] only",
+          "target": {
+            "field": "languages",
+            "value": [
+              "en-US",
+              "en"
+            ]
+          },
+          "diagnostic": true,
+          "dependency_status": "worker_only_not_synced_with_main_navigator",
+          "classification": "failed",
+          "mutations": [
+            {
+              "file": "chrome-149-linux.json",
+              "path": "second.facts.navigator.languages"
+            }
+          ],
+          "mutation_count": 1,
+          "screening": {
+            "passed": 0,
+            "total": 2,
+            "mean_duration_seconds": 7.03
+          },
+          "confirmation": {
+            "passed": 0,
+            "total": 0,
+            "mean_duration_seconds": null
+          },
+          "failures": [
+            {
+              "site": "nopecha",
+              "stage": "screening",
+              "trial": 0,
+              "outcome": "failure",
+              "failure_stage": "third_response_failed",
+              "duration_seconds": 6.797
+            },
+            {
+              "site": "exitlag",
+              "stage": "screening",
+              "trial": 0,
+              "outcome": "failure",
+              "failure_stage": "third_response_failed",
+              "duration_seconds": 7.266
+            }
+          ],
+          "runtime_summary": "cf/runtime/chrome-profile-field-variants/worker_navigator_extra_expansion-20261215-1655.json"
+        }
+      ]
+    },
+    {
+      "group": "safe_fields_combination",
+      "raw_group": "safe_fields_combination",
+      "retest_of": null,
+      "protocol_confirmation_trials_per_site": 2,
+      "runtime_summary": "cf/runtime/chrome-profile-field-variants/safe_fields_combination-20261215-1620.json",
+      "control": {
+        "passed": true,
+        "screening": {
+          "passed": 2,
+          "total": 2,
+          "mean_duration_seconds": 8.42
+        },
+        "failures": []
+      },
+      "variants": [
+        {
+          "id": "safe_combo_x86_32",
+          "group": "safe_fields_combination",
+          "description": "combined worker navigator and HTTP high-entropy safe fields",
+          "target": {
+            "operations": [
+              {
+                "kind": "navigator",
+                "target": {
+                  "field": "deviceMemory",
+                  "value": 4
+                }
+              },
+              {
+                "kind": "navigator",
+                "target": {
+                  "field": "hardwareConcurrency",
+                  "value": 12
+                }
+              },
+              {
+                "kind": "client_hint",
+                "target": {
+                  "field": "platformVersion",
+                  "value": "15.0.0"
+                }
+              },
+              {
+                "kind": "client_hint",
+                "target": {
+                  "field": "bitness",
+                  "value": "32"
+                }
+              }
+            ]
+          },
+          "diagnostic": false,
+          "dependency_status": null,
+          "classification": "safe",
+          "mutations": [
+            {
+              "file": "chrome-149-linux.json",
+              "path": "second.facts.navigator.deviceMemory"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "navigator.deviceMemory"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "navigator.deviceMemory"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "navigator.hardwareConcurrency"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "navigator.hardwareConcurrency"
+            },
+            {
+              "file": "chrome-149-linux.json",
+              "path": "transport.headers.sec-ch-ua-platform-version"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "probes.12.fields._69d702bb50af44a7d6150c8c.platformVersion"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "probes.12.fields._69d702bb50af44a7d6150c8c.platformVersion"
+            },
+            {
+              "file": "chrome-149-linux.json",
+              "path": "transport.headers.sec-ch-ua-bitness"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "probes.12.fields._69d702bb50af44a7d6150c8c.bitness"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "probes.12.fields._69d702bb50af44a7d6150c8c.bitness"
+            }
+          ],
+          "mutation_count": 11,
+          "screening": {
+            "passed": 2,
+            "total": 2,
+            "mean_duration_seconds": 8.23
+          },
+          "confirmation": {
+            "passed": 8,
+            "total": 8,
+            "mean_duration_seconds": 7.97
+          },
+          "failures": [],
+          "runtime_summary": "cf/runtime/chrome-profile-field-variants/safe_fields_combination-20261215-1620.json"
+        },
+        {
+          "id": "safe_combo_arm_64",
+          "group": "safe_fields_combination",
+          "description": "combined worker navigator and HTTP high-entropy safe fields",
+          "target": {
+            "operations": [
+              {
+                "kind": "navigator",
+                "target": {
+                  "field": "deviceMemory",
+                  "value": 8
+                }
+              },
+              {
+                "kind": "navigator",
+                "target": {
+                  "field": "hardwareConcurrency",
+                  "value": 8
+                }
+              },
+              {
+                "kind": "client_hint",
+                "target": {
+                  "field": "platformVersion",
+                  "value": "10.0.0"
+                }
+              },
+              {
+                "kind": "client_hint",
+                "target": {
+                  "field": "architecture",
+                  "value": "arm"
+                }
+              }
+            ]
+          },
+          "diagnostic": false,
+          "dependency_status": null,
+          "classification": "safe",
+          "mutations": [
+            {
+              "file": "chrome-149-linux.json",
+              "path": "second.facts.navigator.deviceMemory"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "navigator.deviceMemory"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "navigator.deviceMemory"
+            },
+            {
+              "file": "chrome-149-linux.json",
+              "path": "second.facts.navigator.hardwareConcurrency"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "navigator.hardwareConcurrency"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "navigator.hardwareConcurrency"
+            },
+            {
+              "file": "chrome-149-linux.json",
+              "path": "transport.headers.sec-ch-ua-platform-version"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "probes.12.fields._69d702bb50af44a7d6150c8c.platformVersion"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "probes.12.fields._69d702bb50af44a7d6150c8c.platformVersion"
+            },
+            {
+              "file": "chrome-149-linux.json",
+              "path": "transport.headers.sec-ch-ua-arch"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "probes.12.fields._69d702bb50af44a7d6150c8c.architecture"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "probes.12.fields._69d702bb50af44a7d6150c8c.architecture"
+            }
+          ],
+          "mutation_count": 12,
+          "screening": {
+            "passed": 2,
+            "total": 2,
+            "mean_duration_seconds": 8.01
+          },
+          "confirmation": {
+            "passed": 8,
+            "total": 8,
+            "mean_duration_seconds": 8.07
+          },
+          "failures": [],
+          "runtime_summary": "cf/runtime/chrome-profile-field-variants/safe_fields_combination-20261215-1620.json"
+        }
+      ]
+    },
+    {
+      "group": "viewport_layout_expansion",
+      "raw_group": "viewport_layout_expansion",
+      "retest_of": null,
+      "protocol_confirmation_trials_per_site": 2,
+      "runtime_summary": "cf/runtime/chrome-profile-field-variants/viewport_layout_expansion-20261215-1655.json",
+      "control": {
+        "passed": true,
+        "screening": {
+          "passed": 2,
+          "total": 2,
+          "mean_duration_seconds": 8.59
+        },
+        "failures": []
+      },
+      "variants": [
+        {
+          "id": "browser_viewport_1366x768",
+          "group": "viewport_layout_expansion",
+          "description": "browser viewport 1366x768",
+          "target": {
+            "width": 1366,
+            "height": 768
+          },
+          "diagnostic": true,
+          "dependency_status": "profile_layout_affects_computed_page_signals",
+          "classification": "safe",
+          "mutations": [
+            {
+              "file": "chrome-149-linux.json",
+              "path": "browser.inner_width"
+            },
+            {
+              "file": "chrome-149-linux.json",
+              "path": "browser.inner_height"
+            }
+          ],
+          "mutation_count": 2,
+          "screening": {
+            "passed": 2,
+            "total": 2,
+            "mean_duration_seconds": 8.46
+          },
+          "confirmation": {
+            "passed": 8,
+            "total": 8,
+            "mean_duration_seconds": 8.23
+          },
+          "failures": [],
+          "runtime_summary": "cf/runtime/chrome-profile-field-variants/viewport_layout_expansion-20261215-1655.json"
+        },
+        {
+          "id": "browser_viewport_1920x1080",
+          "group": "viewport_layout_expansion",
+          "description": "browser viewport 1920x1080",
+          "target": {
+            "width": 1920,
+            "height": 1080
+          },
+          "diagnostic": true,
+          "dependency_status": "profile_layout_affects_computed_page_signals",
+          "classification": "safe",
+          "mutations": [
+            {
+              "file": "chrome-149-linux.json",
+              "path": "browser.inner_width"
+            },
+            {
+              "file": "chrome-149-linux.json",
+              "path": "browser.inner_height"
+            }
+          ],
+          "mutation_count": 2,
+          "screening": {
+            "passed": 2,
+            "total": 2,
+            "mean_duration_seconds": 8.66
+          },
+          "confirmation": {
+            "passed": 8,
+            "total": 8,
+            "mean_duration_seconds": 8.12
+          },
+          "failures": [],
+          "runtime_summary": "cf/runtime/chrome-profile-field-variants/viewport_layout_expansion-20261215-1655.json"
+        }
+      ]
+    },
+    {
+      "group": "interaction_display_expansion",
+      "raw_group": "interaction_display_expansion",
+      "retest_of": null,
+      "protocol_confirmation_trials_per_site": 2,
+      "runtime_summary": "cf/runtime/chrome-profile-field-variants/interaction_display_expansion-20261215-1655.json",
+      "control": {
+        "passed": true,
+        "screening": {
+          "passed": 2,
+          "total": 2,
+          "mean_duration_seconds": 9.05
+        },
+        "failures": []
+      },
+      "variants": [
+        {
+          "id": "interaction_dpr_2",
+          "group": "interaction_display_expansion",
+          "description": "interaction device_pixel_ratio=2.0",
+          "target": {
+            "field": "device_pixel_ratio",
+            "value": 2.0
+          },
+          "diagnostic": true,
+          "dependency_status": "interaction_values_need_answer_sync_check",
+          "classification": "safe",
+          "mutations": [
+            {
+              "file": "chrome-149-linux.json",
+              "path": "interaction.device_pixel_ratio"
+            }
+          ],
+          "mutation_count": 1,
+          "screening": {
+            "passed": 2,
+            "total": 2,
+            "mean_duration_seconds": 8.53
+          },
+          "confirmation": {
+            "passed": 8,
+            "total": 8,
+            "mean_duration_seconds": 8.1
+          },
+          "failures": [],
+          "runtime_summary": "cf/runtime/chrome-profile-field-variants/interaction_display_expansion-20261215-1655.json"
+        },
+        {
+          "id": "interaction_touch_true",
+          "group": "interaction_display_expansion",
+          "description": "interaction touch=True",
+          "target": {
+            "field": "touch",
+            "value": true
+          },
+          "diagnostic": true,
+          "dependency_status": "interaction_values_need_answer_sync_check",
+          "classification": "safe",
+          "mutations": [
+            {
+              "file": "chrome-149-linux.json",
+              "path": "interaction.touch"
+            }
+          ],
+          "mutation_count": 1,
+          "screening": {
+            "passed": 2,
+            "total": 2,
+            "mean_duration_seconds": 8.33
+          },
+          "confirmation": {
+            "passed": 8,
+            "total": 8,
+            "mean_duration_seconds": 8.42
+          },
+          "failures": [],
+          "runtime_summary": "cf/runtime/chrome-profile-field-variants/interaction_display_expansion-20261215-1655.json"
+        }
+      ]
+    },
+    {
+      "group": "connection_facts_expansion",
+      "raw_group": "connection_facts_expansion",
+      "retest_of": null,
+      "protocol_confirmation_trials_per_site": 2,
+      "runtime_summary": "cf/runtime/chrome-profile-field-variants/connection_facts_expansion-20261215-1640.json",
+      "control": {
+        "passed": true,
+        "screening": {
+          "passed": 2,
+          "total": 2,
+          "mean_duration_seconds": 8.62
+        },
+        "failures": []
+      },
+      "variants": [
+        {
+          "id": "connection_3g",
+          "group": "connection_facts_expansion",
+          "description": "synchronized network connection facts and image effective type",
+          "target": {
+            "downlink": 0.6,
+            "effectiveType": "3g",
+            "rtt": 350,
+            "saveData": false
+          },
+          "diagnostic": false,
+          "dependency_status": null,
+          "classification": "safe",
+          "mutations": [
+            {
+              "file": "chrome-149-linux.json",
+              "path": "second.facts.connection.downlink"
+            },
+            {
+              "file": "chrome-149-linux.json",
+              "path": "second.facts.connection.effectiveType"
+            },
+            {
+              "file": "chrome-149-linux.json",
+              "path": "second.facts.connection.rtt"
+            },
+            {
+              "file": "chrome-149-linux.json",
+              "path": "second.image.effective_type"
+            }
+          ],
+          "mutation_count": 4,
+          "screening": {
+            "passed": 2,
+            "total": 2,
+            "mean_duration_seconds": 8.62
+          },
+          "confirmation": {
+            "passed": 8,
+            "total": 8,
+            "mean_duration_seconds": 8.18
+          },
+          "failures": [],
+          "runtime_summary": "cf/runtime/chrome-profile-field-variants/connection_facts_expansion-20261215-1640.json"
+        },
+        {
+          "id": "connection_2g",
+          "group": "connection_facts_expansion",
+          "description": "synchronized network connection facts and image effective type",
+          "target": {
+            "downlink": 0.05,
+            "effectiveType": "2g",
+            "rtt": 1500,
+            "saveData": false
+          },
+          "diagnostic": false,
+          "dependency_status": null,
+          "classification": "safe",
+          "mutations": [
+            {
+              "file": "chrome-149-linux.json",
+              "path": "second.facts.connection.downlink"
+            },
+            {
+              "file": "chrome-149-linux.json",
+              "path": "second.facts.connection.effectiveType"
+            },
+            {
+              "file": "chrome-149-linux.json",
+              "path": "second.facts.connection.rtt"
+            },
+            {
+              "file": "chrome-149-linux.json",
+              "path": "second.image.effective_type"
+            }
+          ],
+          "mutation_count": 4,
+          "screening": {
+            "passed": 2,
+            "total": 2,
+            "mean_duration_seconds": 7.97
+          },
+          "confirmation": {
+            "passed": 8,
+            "total": 8,
+            "mean_duration_seconds": 8.19
+          },
+          "failures": [],
+          "runtime_summary": "cf/runtime/chrome-profile-field-variants/connection_facts_expansion-20261215-1640.json"
+        }
+      ]
+    },
+    {
+      "group": "transport_expansion",
+      "raw_group": "transport_expansion",
+      "retest_of": null,
+      "protocol_confirmation_trials_per_site": 2,
+      "runtime_summary": "cf/runtime/chrome-profile-field-variants/transport_expansion-20261215-1710.json",
+      "control": {
+        "passed": true,
+        "screening": {
+          "passed": 2,
+          "total": 2,
+          "mean_duration_seconds": 8.19
+        },
+        "failures": []
+      },
+      "variants": [
+        {
+          "id": "transport_platform_windows",
+          "group": "transport_expansion",
+          "description": "transport/TLS profile field variant",
+          "target": {
+            "platform": "windows"
+          },
+          "diagnostic": true,
+          "dependency_status": "network_layer_only_no_answer_sync",
+          "classification": "safe",
+          "mutations": [
+            {
+              "file": "chrome-149-linux.json",
+              "path": "transport.platform"
+            }
+          ],
+          "mutation_count": 1,
+          "screening": {
+            "passed": 2,
+            "total": 2,
+            "mean_duration_seconds": 8.22
+          },
+          "confirmation": {
+            "passed": 8,
+            "total": 8,
+            "mean_duration_seconds": 8.08
+          },
+          "failures": [],
+          "runtime_summary": "cf/runtime/chrome-profile-field-variants/transport_expansion-20261215-1710.json"
+        },
+        {
+          "id": "transport_profile_chrome_146",
+          "group": "transport_expansion",
+          "description": "transport/TLS profile field variant",
+          "target": {
+            "profile": "chrome_146"
+          },
+          "diagnostic": true,
+          "dependency_status": "network_layer_only_no_answer_sync",
+          "classification": "safe",
+          "mutations": [
+            {
+              "file": "chrome-149-linux.json",
+              "path": "transport.profile"
+            }
+          ],
+          "mutation_count": 1,
+          "screening": {
+            "passed": 2,
+            "total": 2,
+            "mean_duration_seconds": 8.13
+          },
+          "confirmation": {
+            "passed": 8,
+            "total": 8,
+            "mean_duration_seconds": 7.88
+          },
+          "failures": [],
+          "runtime_summary": "cf/runtime/chrome-profile-field-variants/transport_expansion-20261215-1710.json"
+        }
+      ]
+    },
+    {
+      "group": "mega_combination",
+      "raw_group": "mega_combination",
+      "retest_of": null,
+      "protocol_confirmation_trials_per_site": 2,
+      "runtime_summary": "cf/runtime/chrome-profile-field-variants/mega_combination-20261215-1725.json",
+      "control": {
+        "passed": true,
+        "screening": {
+          "passed": 2,
+          "total": 2,
+          "mean_duration_seconds": 8.86
+        },
+        "failures": []
+      },
+      "variants": [
+        {
+          "id": "mega_windows_combo",
+          "group": "mega_combination",
+          "description": "combined new safe and diagnostic candidate fields",
+          "target": {
+            "operations": [
+              {
+                "kind": "navigator",
+                "target": {
+                  "field": "deviceMemory",
+                  "value": 8
+                }
+              },
+              {
+                "kind": "navigator",
+                "target": {
+                  "field": "hardwareConcurrency",
+                  "value": 12
+                }
+              },
+              {
+                "kind": "build_version",
+                "target": {
+                  "full_version": "158.0.8127.109"
+                }
+              },
+              {
+                "kind": "client_hint",
+                "target": {
+                  "field": "platformVersion",
+                  "value": "15.0.0"
+                }
+              },
+              {
+                "kind": "client_hint",
+                "target": {
+                  "field": "architecture",
+                  "value": "arm"
+                }
+              },
+              {
+                "kind": "brand_grease",
+                "target": {}
+              },
+              {
+                "kind": "connection",
+                "target": {
+                  "downlink": 0.6,
+                  "effectiveType": "3g",
+                  "rtt": 350,
+                  "saveData": false
+                }
+              },
+              {
+                "kind": "browser_layout",
+                "target": {
+                  "width": 1366,
+                  "height": 768
+                }
+              },
+              {
+                "kind": "interaction",
+                "target": {
+                  "field": "device_pixel_ratio",
+                  "value": 2.0
+                }
+              },
+              {
+                "kind": "interaction",
+                "target": {
+                  "field": "touch",
+                  "value": true
+                }
+              }
+            ]
+          },
+          "diagnostic": true,
+          "dependency_status": "mixed_fully_synced_and_diagnostic_fields",
+          "classification": "safe",
+          "mutations": [
+            {
+              "file": "chrome-149-linux.json",
+              "path": "second.facts.navigator.deviceMemory"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "navigator.deviceMemory"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "navigator.deviceMemory"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "navigator.hardwareConcurrency"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "navigator.hardwareConcurrency"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "probes.12.fields._69d702bb50af44a7d6150c8c.fullVersionList[0].version"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "probes.12.fields._69d702bb50af44a7d6150c8c.fullVersionList[2].version"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "probes.12.fields._69d702bb50af44a7d6150c8c.fullVersionList[0].version"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "probes.12.fields._69d702bb50af44a7d6150c8c.fullVersionList[2].version"
+            },
+            {
+              "file": "chrome-149-linux.json",
+              "path": "transport.headers.sec-ch-ua-full-version"
+            },
+            {
+              "file": "chrome-149-linux.json",
+              "path": "transport.headers.sec-ch-ua-full-version-list"
+            },
+            {
+              "file": "chrome-149-linux.json",
+              "path": "transport.headers.sec-ch-ua-platform-version"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "probes.12.fields._69d702bb50af44a7d6150c8c.platformVersion"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "probes.12.fields._69d702bb50af44a7d6150c8c.platformVersion"
+            },
+            {
+              "file": "chrome-149-linux.json",
+              "path": "transport.headers.sec-ch-ua-arch"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "probes.12.fields._69d702bb50af44a7d6150c8c.architecture"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "probes.12.fields._69d702bb50af44a7d6150c8c.architecture"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "probes.12.fields._69d702bb50af44a7d6150c8c.brands"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "probes.12.fields._69d702bb50af44a7d6150c8c.fullVersionList"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "probes.12.fields._69d702bb50af44a7d6150c8c.brands"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "probes.12.fields._69d702bb50af44a7d6150c8c.fullVersionList"
+            },
+            {
+              "file": "chrome-149-linux.json",
+              "path": "transport.headers.sec-ch-ua"
+            },
+            {
+              "file": "chrome-149-linux.json",
+              "path": "transport.headers.sec-ch-ua-full-version-list"
+            },
+            {
+              "file": "chrome-149-linux.json",
+              "path": "second.facts.connection.downlink"
+            },
+            {
+              "file": "chrome-149-linux.json",
+              "path": "second.facts.connection.effectiveType"
+            },
+            {
+              "file": "chrome-149-linux.json",
+              "path": "second.facts.connection.rtt"
+            },
+            {
+              "file": "chrome-149-linux.json",
+              "path": "second.image.effective_type"
+            },
+            {
+              "file": "chrome-149-linux.json",
+              "path": "browser.inner_width"
+            },
+            {
+              "file": "chrome-149-linux.json",
+              "path": "browser.inner_height"
+            },
+            {
+              "file": "chrome-149-linux.json",
+              "path": "interaction.device_pixel_ratio"
+            },
+            {
+              "file": "chrome-149-linux.json",
+              "path": "interaction.touch"
+            }
+          ],
+          "mutation_count": 31,
+          "screening": {
+            "passed": 2,
+            "total": 2,
+            "mean_duration_seconds": 9.29
+          },
+          "confirmation": {
+            "passed": 8,
+            "total": 8,
+            "mean_duration_seconds": 7.94
+          },
+          "failures": [],
+          "runtime_summary": "cf/runtime/chrome-profile-field-variants/mega_combination-20261215-1725.json"
+        },
+        {
+          "id": "mega_linux_combo",
+          "group": "mega_combination",
+          "description": "combined new safe and diagnostic candidate fields",
+          "target": {
+            "operations": [
+              {
+                "kind": "navigator",
+                "target": {
+                  "field": "deviceMemory",
+                  "value": 4
+                }
+              },
+              {
+                "kind": "navigator",
+                "target": {
+                  "field": "hardwareConcurrency",
+                  "value": 16
+                }
+              },
+              {
+                "kind": "build_version",
+                "target": {
+                  "full_version": "158.0.8127.100"
+                }
+              },
+              {
+                "kind": "platform",
+                "target": {
+                  "update_user_agent": false
+                }
+              },
+              {
+                "kind": "worker_navigator_extra",
+                "target": {
+                  "field": "platform",
+                  "value": "Linux x86_64"
+                }
+              },
+              {
+                "kind": "client_hint",
+                "target": {
+                  "field": "architecture",
+                  "value": "arm"
+                }
+              },
+              {
+                "kind": "brand_grease",
+                "target": {}
+              },
+              {
+                "kind": "connection",
+                "target": {
+                  "downlink": 0.05,
+                  "effectiveType": "2g",
+                  "rtt": 1500,
+                  "saveData": false
+                }
+              },
+              {
+                "kind": "browser_layout",
+                "target": {
+                  "width": 1920,
+                  "height": 1080
+                }
+              },
+              {
+                "kind": "interaction",
+                "target": {
+                  "field": "device_pixel_ratio",
+                  "value": 2.0
+                }
+              },
+              {
+                "kind": "interaction",
+                "target": {
+                  "field": "touch",
+                  "value": true
+                }
+              }
+            ]
+          },
+          "diagnostic": true,
+          "dependency_status": "mixed_fully_synced_and_diagnostic_fields",
+          "classification": "safe",
+          "mutations": [
+            {
+              "file": "chrome-149-linux.json",
+              "path": "second.facts.navigator.deviceMemory"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "navigator.deviceMemory"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "navigator.deviceMemory"
+            },
+            {
+              "file": "chrome-149-linux.json",
+              "path": "second.facts.navigator.hardwareConcurrency"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "navigator.hardwareConcurrency"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "navigator.hardwareConcurrency"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "probes.12.fields._69d702bb50af44a7d6150c8c.fullVersionList[0].version"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "probes.12.fields._69d702bb50af44a7d6150c8c.fullVersionList[2].version"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "probes.12.fields._69d702bb50af44a7d6150c8c.fullVersionList[0].version"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "probes.12.fields._69d702bb50af44a7d6150c8c.fullVersionList[2].version"
+            },
+            {
+              "file": "chrome-149-linux.json",
+              "path": "transport.headers.sec-ch-ua-full-version"
+            },
+            {
+              "file": "chrome-149-linux.json",
+              "path": "transport.headers.sec-ch-ua-full-version-list"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "probes.12.fields._69d702bb50af44a7d6150c8c.platform"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "probes.12.fields._69d702bb50af44a7d6150c8c.platformVersion"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "navigator.platform"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "probes.12.fields._69d702bb50af44a7d6150c8c.platform"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "probes.12.fields._69d702bb50af44a7d6150c8c.platformVersion"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "navigator.platform"
+            },
+            {
+              "file": "chrome-149-linux.json",
+              "path": "transport.headers.sec-ch-ua-platform"
+            },
+            {
+              "file": "chrome-149-linux.json",
+              "path": "transport.headers.sec-ch-ua-platform-version"
+            },
+            {
+              "file": "chrome-149-linux.json",
+              "path": "second.facts.navigator.platform"
+            },
+            {
+              "file": "chrome-149-linux.json",
+              "path": "transport.headers.sec-ch-ua-arch"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "probes.12.fields._69d702bb50af44a7d6150c8c.architecture"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "probes.12.fields._69d702bb50af44a7d6150c8c.architecture"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "probes.12.fields._69d702bb50af44a7d6150c8c.brands"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "probes.12.fields._69d702bb50af44a7d6150c8c.fullVersionList"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "probes.12.fields._69d702bb50af44a7d6150c8c.brands"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "probes.12.fields._69d702bb50af44a7d6150c8c.fullVersionList"
+            },
+            {
+              "file": "chrome-149-linux.json",
+              "path": "transport.headers.sec-ch-ua"
+            },
+            {
+              "file": "chrome-149-linux.json",
+              "path": "transport.headers.sec-ch-ua-full-version-list"
+            },
+            {
+              "file": "chrome-149-linux.json",
+              "path": "second.facts.connection.downlink"
+            },
+            {
+              "file": "chrome-149-linux.json",
+              "path": "second.facts.connection.effectiveType"
+            },
+            {
+              "file": "chrome-149-linux.json",
+              "path": "second.facts.connection.rtt"
+            },
+            {
+              "file": "chrome-149-linux.json",
+              "path": "second.image.effective_type"
+            },
+            {
+              "file": "chrome-149-linux.json",
+              "path": "browser.inner_width"
+            },
+            {
+              "file": "chrome-149-linux.json",
+              "path": "browser.inner_height"
+            },
+            {
+              "file": "chrome-149-linux.json",
+              "path": "interaction.device_pixel_ratio"
+            },
+            {
+              "file": "chrome-149-linux.json",
+              "path": "interaction.touch"
+            }
+          ],
+          "mutation_count": 38,
+          "screening": {
+            "passed": 2,
+            "total": 2,
+            "mean_duration_seconds": 7.81
+          },
+          "confirmation": {
+            "passed": 8,
+            "total": 8,
+            "mean_duration_seconds": 7.89
+          },
+          "failures": [],
+          "runtime_summary": "cf/runtime/chrome-profile-field-variants/mega_combination-20261215-1725.json"
+        }
+      ]
+    },
+    {
+      "group": "experimental_random_stability",
+      "raw_group": "experimental_random_stability",
+      "retest_of": null,
+      "protocol_confirmation_trials_per_site": 3,
+      "runtime_summary": "cf/runtime/chrome-profile-field-variants/experimental_random_stability-20261215-1740.json",
+      "control": {
+        "passed": true,
+        "screening": {
+          "passed": 2,
+          "total": 2,
+          "mean_duration_seconds": 8.38
+        },
+        "failures": []
+      },
+      "variants": [
+        {
+          "id": "stability_all_experimental",
+          "group": "experimental_random_stability",
+          "description": "all diagnostic experimental fields enabled at once",
+          "target": {
+            "operations": [
+              {
+                "kind": "browser_layout",
+                "target": {
+                  "width": 1920,
+                  "height": 1080
+                }
+              },
+              {
+                "kind": "interaction",
+                "target": {
+                  "field": "device_pixel_ratio",
+                  "value": 2.0
+                }
+              },
+              {
+                "kind": "interaction",
+                "target": {
+                  "field": "touch",
+                  "value": true
+                }
+              },
+              {
+                "kind": "platform",
+                "target": {
+                  "update_user_agent": false
+                }
+              },
+              {
+                "kind": "transport",
+                "target": {
+                  "platform": "windows"
+                }
+              },
+              {
+                "kind": "transport",
+                "target": {
+                  "profile": "chrome_146"
+                }
+              },
+              {
+                "kind": "graphics",
+                "target": {
+                  "gpu_model": "NVIDIA GeForce RTX 4090 (0x00002684)"
+                }
+              },
+              {
+                "kind": "fonts",
+                "target": {
+                  "remove_font_count": 1
+                }
+              },
+              {
+                "kind": "environment",
+                "target": {
+                  "permission": "default"
+                }
+              }
+            ]
+          },
+          "diagnostic": true,
+          "dependency_status": "all_diagnostic_fields_enabled",
+          "classification": "safe",
+          "mutations": [
+            {
+              "file": "chrome-149-linux.json",
+              "path": "browser.inner_width"
+            },
+            {
+              "file": "chrome-149-linux.json",
+              "path": "browser.inner_height"
+            },
+            {
+              "file": "chrome-149-linux.json",
+              "path": "interaction.device_pixel_ratio"
+            },
+            {
+              "file": "chrome-149-linux.json",
+              "path": "interaction.touch"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "probes.12.fields._69d702bb50af44a7d6150c8c.platform"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "probes.12.fields._69d702bb50af44a7d6150c8c.platformVersion"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "navigator.platform"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "probes.12.fields._69d702bb50af44a7d6150c8c.platform"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "probes.12.fields._69d702bb50af44a7d6150c8c.platformVersion"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "navigator.platform"
+            },
+            {
+              "file": "chrome-149-linux.json",
+              "path": "transport.headers.sec-ch-ua-platform"
+            },
+            {
+              "file": "chrome-149-linux.json",
+              "path": "transport.headers.sec-ch-ua-platform-version"
+            },
+            {
+              "file": "chrome-149-linux.json",
+              "path": "second.facts.navigator.platform"
+            },
+            {
+              "file": "chrome-149-linux.json",
+              "path": "transport.platform"
+            },
+            {
+              "file": "chrome-149-linux.json",
+              "path": "transport.profile"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "probes.37.fields._352450c74ddbc057a62e6ce7[1][1]"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "probes.37.fields._352450c74ddbc057a62e6ce7[1][1]"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "probes.27.fields._415c792a329e83e82f84ed28"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "probes.27.fields._1d399282de7f0b7beea00a6b"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "probes.27.fields._415c792a329e83e82f84ed28"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "probes.27.fields._1d399282de7f0b7beea00a6b"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "probes.2.fields._ec56ae994aa67aa7979b6220._2a3292ccf401d69d66e44a63"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "probes.2.fields._ec56ae994aa67aa7979b6220._2a3292ccf401d69d66e44a63"
+            }
+          ],
+          "mutation_count": 23,
+          "screening": {
+            "passed": 2,
+            "total": 2,
+            "mean_duration_seconds": 7.83
+          },
+          "confirmation": {
+            "passed": 12,
+            "total": 12,
+            "mean_duration_seconds": 7.82
+          },
+          "failures": [],
+          "runtime_summary": "cf/runtime/chrome-profile-field-variants/experimental_random_stability-20261215-1740.json"
+        },
+        {
+          "id": "stability_random_01",
+          "group": "experimental_random_stability",
+          "description": "seeded random experimental profile 1 (seed=6)",
+          "target": {
+            "operations": [
+              {
+                "kind": "browser_layout",
+                "target": {
+                  "width": 1920,
+                  "height": 1080
+                }
+              },
+              {
+                "kind": "interaction",
+                "target": {
+                  "field": "touch",
+                  "value": true
+                }
+              },
+              {
+                "kind": "platform",
+                "target": {
+                  "update_user_agent": false
+                }
+              },
+              {
+                "kind": "graphics",
+                "target": {
+                  "gpu_model": "NVIDIA GeForce RTX 4090 (0x00002684)"
+                }
+              },
+              {
+                "kind": "fonts",
+                "target": {
+                  "remove_font_count": 1
+                }
+              },
+              {
+                "kind": "environment",
+                "target": {
+                  "permission": "default"
+                }
+              }
+            ]
+          },
+          "diagnostic": true,
+          "dependency_status": "random_experimental_pool",
+          "classification": "unstable",
+          "mutations": [
+            {
+              "file": "chrome-149-linux.json",
+              "path": "browser.inner_width"
+            },
+            {
+              "file": "chrome-149-linux.json",
+              "path": "browser.inner_height"
+            },
+            {
+              "file": "chrome-149-linux.json",
+              "path": "interaction.touch"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "probes.12.fields._69d702bb50af44a7d6150c8c.platform"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "probes.12.fields._69d702bb50af44a7d6150c8c.platformVersion"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "navigator.platform"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "probes.12.fields._69d702bb50af44a7d6150c8c.platform"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "probes.12.fields._69d702bb50af44a7d6150c8c.platformVersion"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "navigator.platform"
+            },
+            {
+              "file": "chrome-149-linux.json",
+              "path": "transport.headers.sec-ch-ua-platform"
+            },
+            {
+              "file": "chrome-149-linux.json",
+              "path": "transport.headers.sec-ch-ua-platform-version"
+            },
+            {
+              "file": "chrome-149-linux.json",
+              "path": "second.facts.navigator.platform"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "probes.37.fields._352450c74ddbc057a62e6ce7[1][1]"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "probes.37.fields._352450c74ddbc057a62e6ce7[1][1]"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "probes.27.fields._415c792a329e83e82f84ed28"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "probes.27.fields._1d399282de7f0b7beea00a6b"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "probes.27.fields._415c792a329e83e82f84ed28"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "probes.27.fields._1d399282de7f0b7beea00a6b"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "probes.2.fields._ec56ae994aa67aa7979b6220._2a3292ccf401d69d66e44a63"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "probes.2.fields._ec56ae994aa67aa7979b6220._2a3292ccf401d69d66e44a63"
+            }
+          ],
+          "mutation_count": 20,
+          "screening": {
+            "passed": 2,
+            "total": 2,
+            "mean_duration_seconds": 8.16
+          },
+          "confirmation": {
+            "passed": 10,
+            "total": 11,
+            "mean_duration_seconds": 10.73
+          },
+          "failures": [
+            {
+              "site": "rustclash",
+              "stage": "confirmation",
+              "trial": 1,
+              "outcome": "failure",
+              "failure_stage": "third_response_failed",
+              "duration_seconds": 37.328
+            }
+          ],
+          "runtime_summary": "cf/runtime/chrome-profile-field-variants/experimental_random_stability-20261215-1740.json"
+        },
+        {
+          "id": "stability_random_02",
+          "group": "experimental_random_stability",
+          "description": "seeded random experimental profile 2 (seed=6)",
+          "target": {
+            "operations": [
+              {
+                "kind": "interaction",
+                "target": {
+                  "field": "device_pixel_ratio",
+                  "value": 2
+                }
+              },
+              {
+                "kind": "interaction",
+                "target": {
+                  "field": "touch",
+                  "value": true
+                }
+              },
+              {
+                "kind": "worker_navigator_extra",
+                "target": {
+                  "field": "platform",
+                  "value": "Linux x86_64"
+                }
+              },
+              {
+                "kind": "graphics",
+                "target": {
+                  "gpu_model": "NVIDIA GeForce RTX 4090 (0x00002684)"
+                }
+              },
+              {
+                "kind": "environment",
+                "target": {
+                  "permission": "default"
+                }
+              }
+            ]
+          },
+          "diagnostic": true,
+          "dependency_status": "random_experimental_pool",
+          "classification": "safe",
+          "mutations": [
+            {
+              "file": "chrome-149-linux.json",
+              "path": "interaction.device_pixel_ratio"
+            },
+            {
+              "file": "chrome-149-linux.json",
+              "path": "interaction.touch"
+            },
+            {
+              "file": "chrome-149-linux.json",
+              "path": "second.facts.navigator.platform"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "probes.37.fields._352450c74ddbc057a62e6ce7[1][1]"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "probes.37.fields._352450c74ddbc057a62e6ce7[1][1]"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "probes.2.fields._ec56ae994aa67aa7979b6220._2a3292ccf401d69d66e44a63"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "probes.2.fields._ec56ae994aa67aa7979b6220._2a3292ccf401d69d66e44a63"
+            }
+          ],
+          "mutation_count": 7,
+          "screening": {
+            "passed": 2,
+            "total": 2,
+            "mean_duration_seconds": 7.69
+          },
+          "confirmation": {
+            "passed": 12,
+            "total": 12,
+            "mean_duration_seconds": 7.96
+          },
+          "failures": [],
+          "runtime_summary": "cf/runtime/chrome-profile-field-variants/experimental_random_stability-20261215-1740.json"
+        },
+        {
+          "id": "stability_random_03",
+          "group": "experimental_random_stability",
+          "description": "seeded random experimental profile 3 (seed=6)",
+          "target": {
+            "operations": [
+              {
+                "kind": "browser_layout",
+                "target": {
+                  "width": 1366,
+                  "height": 768
+                }
+              },
+              {
+                "kind": "interaction",
+                "target": {
+                  "field": "touch",
+                  "value": true
+                }
+              },
+              {
+                "kind": "platform",
+                "target": {
+                  "update_user_agent": false
+                }
+              },
+              {
+                "kind": "transport",
+                "target": {
+                  "platform": "windows"
+                }
+              },
+              {
+                "kind": "fonts",
+                "target": {
+                  "remove_font_count": 1
+                }
+              }
+            ]
+          },
+          "diagnostic": true,
+          "dependency_status": "random_experimental_pool",
+          "classification": "safe",
+          "mutations": [
+            {
+              "file": "chrome-149-linux.json",
+              "path": "browser.inner_width"
+            },
+            {
+              "file": "chrome-149-linux.json",
+              "path": "browser.inner_height"
+            },
+            {
+              "file": "chrome-149-linux.json",
+              "path": "interaction.touch"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "probes.12.fields._69d702bb50af44a7d6150c8c.platform"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "probes.12.fields._69d702bb50af44a7d6150c8c.platformVersion"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "navigator.platform"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "probes.12.fields._69d702bb50af44a7d6150c8c.platform"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "probes.12.fields._69d702bb50af44a7d6150c8c.platformVersion"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "navigator.platform"
+            },
+            {
+              "file": "chrome-149-linux.json",
+              "path": "transport.headers.sec-ch-ua-platform"
+            },
+            {
+              "file": "chrome-149-linux.json",
+              "path": "transport.headers.sec-ch-ua-platform-version"
+            },
+            {
+              "file": "chrome-149-linux.json",
+              "path": "second.facts.navigator.platform"
+            },
+            {
+              "file": "chrome-149-linux.json",
+              "path": "transport.platform"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "probes.27.fields._415c792a329e83e82f84ed28"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "probes.27.fields._1d399282de7f0b7beea00a6b"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "probes.27.fields._415c792a329e83e82f84ed28"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "probes.27.fields._1d399282de7f0b7beea00a6b"
+            }
+          ],
+          "mutation_count": 17,
+          "screening": {
+            "passed": 2,
+            "total": 2,
+            "mean_duration_seconds": 7.9
+          },
+          "confirmation": {
+            "passed": 12,
+            "total": 12,
+            "mean_duration_seconds": 7.78
+          },
+          "failures": [],
+          "runtime_summary": "cf/runtime/chrome-profile-field-variants/experimental_random_stability-20261215-1740.json"
+        },
+        {
+          "id": "stability_random_04",
+          "group": "experimental_random_stability",
+          "description": "seeded random experimental profile 4 (seed=6)",
+          "target": {
+            "operations": [
+              {
+                "kind": "interaction",
+                "target": {
+                  "field": "touch",
+                  "value": true
+                }
+              },
+              {
+                "kind": "platform",
+                "target": {
+                  "update_user_agent": false
+                }
+              },
+              {
+                "kind": "transport",
+                "target": {
+                  "profile": "chrome_146"
+                }
+              },
+              {
+                "kind": "fonts",
+                "target": {
+                  "remove_font_count": 1
+                }
+              },
+              {
+                "kind": "environment",
+                "target": {
+                  "permission": "default"
+                }
+              }
+            ]
+          },
+          "diagnostic": true,
+          "dependency_status": "random_experimental_pool",
+          "classification": "safe",
+          "mutations": [
+            {
+              "file": "chrome-149-linux.json",
+              "path": "interaction.touch"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "probes.12.fields._69d702bb50af44a7d6150c8c.platform"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "probes.12.fields._69d702bb50af44a7d6150c8c.platformVersion"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "navigator.platform"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "probes.12.fields._69d702bb50af44a7d6150c8c.platform"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "probes.12.fields._69d702bb50af44a7d6150c8c.platformVersion"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "navigator.platform"
+            },
+            {
+              "file": "chrome-149-linux.json",
+              "path": "transport.headers.sec-ch-ua-platform"
+            },
+            {
+              "file": "chrome-149-linux.json",
+              "path": "transport.headers.sec-ch-ua-platform-version"
+            },
+            {
+              "file": "chrome-149-linux.json",
+              "path": "second.facts.navigator.platform"
+            },
+            {
+              "file": "chrome-149-linux.json",
+              "path": "transport.profile"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "probes.27.fields._415c792a329e83e82f84ed28"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "probes.27.fields._1d399282de7f0b7beea00a6b"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "probes.27.fields._415c792a329e83e82f84ed28"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "probes.27.fields._1d399282de7f0b7beea00a6b"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "probes.2.fields._ec56ae994aa67aa7979b6220._2a3292ccf401d69d66e44a63"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "probes.2.fields._ec56ae994aa67aa7979b6220._2a3292ccf401d69d66e44a63"
+            }
+          ],
+          "mutation_count": 17,
+          "screening": {
+            "passed": 2,
+            "total": 2,
+            "mean_duration_seconds": 7.61
+          },
+          "confirmation": {
+            "passed": 12,
+            "total": 12,
+            "mean_duration_seconds": 7.93
+          },
+          "failures": [],
+          "runtime_summary": "cf/runtime/chrome-profile-field-variants/experimental_random_stability-20261215-1740.json"
+        },
+        {
+          "id": "stability_random_05",
+          "group": "experimental_random_stability",
+          "description": "seeded random experimental profile 5 (seed=6)",
+          "target": {
+            "operations": [
+              {
+                "kind": "browser_layout",
+                "target": {
+                  "width": 1366,
+                  "height": 768
+                }
+              },
+              {
+                "kind": "transport",
+                "target": {
+                  "platform": "windows"
+                }
+              },
+              {
+                "kind": "transport",
+                "target": {
+                  "profile": "chrome_146"
+                }
+              },
+              {
+                "kind": "fonts",
+                "target": {
+                  "remove_font_count": 1
+                }
+              },
+              {
+                "kind": "environment",
+                "target": {
+                  "permission": "default"
+                }
+              }
+            ]
+          },
+          "diagnostic": true,
+          "dependency_status": "random_experimental_pool",
+          "classification": "safe",
+          "mutations": [
+            {
+              "file": "chrome-149-linux.json",
+              "path": "browser.inner_width"
+            },
+            {
+              "file": "chrome-149-linux.json",
+              "path": "browser.inner_height"
+            },
+            {
+              "file": "chrome-149-linux.json",
+              "path": "transport.platform"
+            },
+            {
+              "file": "chrome-149-linux.json",
+              "path": "transport.profile"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "probes.27.fields._415c792a329e83e82f84ed28"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "probes.27.fields._1d399282de7f0b7beea00a6b"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "probes.27.fields._415c792a329e83e82f84ed28"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "probes.27.fields._1d399282de7f0b7beea00a6b"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "probes.2.fields._ec56ae994aa67aa7979b6220._2a3292ccf401d69d66e44a63"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "probes.2.fields._ec56ae994aa67aa7979b6220._2a3292ccf401d69d66e44a63"
+            }
+          ],
+          "mutation_count": 10,
+          "screening": {
+            "passed": 2,
+            "total": 2,
+            "mean_duration_seconds": 7.54
+          },
+          "confirmation": {
+            "passed": 12,
+            "total": 12,
+            "mean_duration_seconds": 7.77
+          },
+          "failures": [],
+          "runtime_summary": "cf/runtime/chrome-profile-field-variants/experimental_random_stability-20261215-1740.json"
+        }
+      ]
+    },
+    {
+      "group": "experimental_random_stability_retry01",
+      "raw_group": "experimental_random_stability",
+      "retest_of": [
+        "stability_random_01"
+      ],
+      "protocol_confirmation_trials_per_site": 3,
+      "runtime_summary": "cf/runtime/chrome-profile-field-variants/experimental_random_stability_retry01-20261215-1835.json",
+      "control": {
+        "passed": true,
+        "screening": {
+          "passed": 2,
+          "total": 2,
+          "mean_duration_seconds": 7.91
+        },
+        "failures": []
+      },
+      "variants": [
+        {
+          "id": "stability_random_01",
+          "group": "experimental_random_stability_retry01",
+          "description": "seeded random experimental profile 1 (seed=6)",
+          "target": {
+            "operations": [
+              {
+                "kind": "browser_layout",
+                "target": {
+                  "width": 1920,
+                  "height": 1080
+                }
+              },
+              {
+                "kind": "interaction",
+                "target": {
+                  "field": "touch",
+                  "value": true
+                }
+              },
+              {
+                "kind": "platform",
+                "target": {
+                  "update_user_agent": false
+                }
+              },
+              {
+                "kind": "graphics",
+                "target": {
+                  "gpu_model": "NVIDIA GeForce RTX 4090 (0x00002684)"
+                }
+              },
+              {
+                "kind": "fonts",
+                "target": {
+                  "remove_font_count": 1
+                }
+              },
+              {
+                "kind": "environment",
+                "target": {
+                  "permission": "default"
+                }
+              }
+            ]
+          },
+          "diagnostic": true,
+          "dependency_status": "random_experimental_pool",
+          "classification": "safe",
+          "mutations": [
+            {
+              "file": "chrome-149-linux.json",
+              "path": "browser.inner_width"
+            },
+            {
+              "file": "chrome-149-linux.json",
+              "path": "browser.inner_height"
+            },
+            {
+              "file": "chrome-149-linux.json",
+              "path": "interaction.touch"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "probes.12.fields._69d702bb50af44a7d6150c8c.platform"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "probes.12.fields._69d702bb50af44a7d6150c8c.platformVersion"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "navigator.platform"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "probes.12.fields._69d702bb50af44a7d6150c8c.platform"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "probes.12.fields._69d702bb50af44a7d6150c8c.platformVersion"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "navigator.platform"
+            },
+            {
+              "file": "chrome-149-linux.json",
+              "path": "transport.headers.sec-ch-ua-platform"
+            },
+            {
+              "file": "chrome-149-linux.json",
+              "path": "transport.headers.sec-ch-ua-platform-version"
+            },
+            {
+              "file": "chrome-149-linux.json",
+              "path": "second.facts.navigator.platform"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "probes.37.fields._352450c74ddbc057a62e6ce7[1][1]"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "probes.37.fields._352450c74ddbc057a62e6ce7[1][1]"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "probes.27.fields._415c792a329e83e82f84ed28"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "probes.27.fields._1d399282de7f0b7beea00a6b"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "probes.27.fields._415c792a329e83e82f84ed28"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "probes.27.fields._1d399282de7f0b7beea00a6b"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "probes.2.fields._ec56ae994aa67aa7979b6220._2a3292ccf401d69d66e44a63"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "probes.2.fields._ec56ae994aa67aa7979b6220._2a3292ccf401d69d66e44a63"
+            }
+          ],
+          "mutation_count": 20,
+          "screening": {
+            "passed": 2,
+            "total": 2,
+            "mean_duration_seconds": 7.76
+          },
+          "confirmation": {
+            "passed": 12,
+            "total": 12,
+            "mean_duration_seconds": 7.65
+          },
+          "failures": [],
+          "runtime_summary": "cf/runtime/chrome-profile-field-variants/experimental_random_stability_retry01-20261215-1835.json"
+        }
+      ]
+    },
+    {
+      "group": "locale_intl",
+      "raw_group": "locale_intl",
+      "retest_of": null,
+      "protocol_confirmation_trials_per_site": 2,
+      "runtime_summary": "cf/runtime/chrome-profile-field-variants/locale_intl-20261215-1505.json",
+      "control": {
+        "passed": true,
+        "screening": {
+          "passed": 2,
+          "total": 2,
+          "mean_duration_seconds": 7.81
+        },
+        "failures": []
+      },
+      "variants": [
+        {
+          "id": "locale_en_us",
+          "group": "locale_intl",
+          "description": "navigator languages plus recorded Intl and keyboard-layout locale values for en-US",
+          "target": {
+            "locale": "en-US"
+          },
+          "diagnostic": false,
+          "dependency_status": null,
+          "classification": "failed",
+          "mutations": [
+            {
+              "file": "chrome-149-linux.json",
+              "path": "second.facts.navigator.languages"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "navigator.languages"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "probes.14.fields._7cf0df6a7fc8281cec37f775"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "probes.14.fields._4bab9309fce07a899aae3d6a"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "probes.14.fields._fdc74a44419b9cc4c3a5b4e9"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "probes.14.fields._79ec0684e080787dc882812c"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "probes.14.fields._17a81c0d36c074cd4b386d7e"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "probes.14.fields._494088ea66c42bad2995c568"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "probes.14.fields._f19cd18135ec769b63c40cd6"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "probes.14.fields._11fb6d168eab8b8452404a5d"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "probes.13.fields._121fd68492b7fe72a897be54"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "navigator.languages"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "probes.14.fields._7cf0df6a7fc8281cec37f775"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "probes.14.fields._4bab9309fce07a899aae3d6a"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "probes.14.fields._fdc74a44419b9cc4c3a5b4e9"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "probes.14.fields._79ec0684e080787dc882812c"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "probes.14.fields._17a81c0d36c074cd4b386d7e"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "probes.14.fields._494088ea66c42bad2995c568"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "probes.14.fields._f19cd18135ec769b63c40cd6"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "probes.14.fields._11fb6d168eab8b8452404a5d"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "probes.13.fields._121fd68492b7fe72a897be54"
+            }
+          ],
+          "mutation_count": 21,
+          "screening": {
+            "passed": 0,
+            "total": 2,
+            "mean_duration_seconds": 6.88
+          },
+          "confirmation": {
+            "passed": 0,
+            "total": 0,
+            "mean_duration_seconds": null
+          },
+          "failures": [
+            {
+              "site": "nopecha",
+              "stage": "screening",
+              "trial": 0,
+              "outcome": "failure",
+              "failure_stage": "third_response_failed",
+              "duration_seconds": 6.719
+            },
+            {
+              "site": "exitlag",
+              "stage": "screening",
+              "trial": 0,
+              "outcome": "failure",
+              "failure_stage": "third_response_failed",
+              "duration_seconds": 7.031
+            }
+          ],
+          "runtime_summary": "cf/runtime/chrome-profile-field-variants/locale_intl-20261215-1505.json"
+        }
+      ]
+    },
+    {
+      "group": "replayed_device_answers",
+      "raw_group": "replayed_device_answers",
+      "retest_of": null,
+      "protocol_confirmation_trials_per_site": 2,
+      "runtime_summary": "cf/runtime/chrome-profile-field-variants/replayed_device_answers-20261215-1510.json",
+      "control": {
+        "passed": true,
+        "screening": {
+          "passed": 2,
+          "total": 2,
+          "mean_duration_seconds": 8.62
+        },
+        "failures": []
+      },
+      "variants": [
+        {
+          "id": "graphics_rtx_4090",
+          "group": "replayed_device_answers",
+          "description": "replace the direct WebGL renderer model string with RTX 4090",
+          "target": {
+            "gpu_model": "NVIDIA GeForce RTX 4090 (0x00002684)"
+          },
+          "diagnostic": true,
+          "dependency_status": "partial_recorded_answer",
+          "classification": "safe",
+          "mutations": [
+            {
+              "file": "answers/answers.json",
+              "path": "probes.37.fields._352450c74ddbc057a62e6ce7[1][1]"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "probes.37.fields._352450c74ddbc057a62e6ce7[1][1]"
+            }
+          ],
+          "mutation_count": 2,
+          "screening": {
+            "passed": 2,
+            "total": 2,
+            "mean_duration_seconds": 8.09
+          },
+          "confirmation": {
+            "passed": 8,
+            "total": 8,
+            "mean_duration_seconds": 8.27
+          },
+          "failures": [],
+          "runtime_summary": "cf/runtime/chrome-profile-field-variants/replayed_device_answers-20261215-1510.json"
+        },
+        {
+          "id": "fonts_remove_one",
+          "group": "replayed_device_answers",
+          "description": "remove the last recorded font token and decrement the font count",
+          "target": {
+            "remove_font_count": 1
+          },
+          "diagnostic": true,
+          "dependency_status": "partial_recorded_answer",
+          "classification": "safe",
+          "mutations": [
+            {
+              "file": "answers/answers.json",
+              "path": "probes.27.fields._415c792a329e83e82f84ed28"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "probes.27.fields._1d399282de7f0b7beea00a6b"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "probes.27.fields._415c792a329e83e82f84ed28"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "probes.27.fields._1d399282de7f0b7beea00a6b"
+            }
+          ],
+          "mutation_count": 4,
+          "screening": {
+            "passed": 2,
+            "total": 2,
+            "mean_duration_seconds": 8.47
+          },
+          "confirmation": {
+            "passed": 8,
+            "total": 8,
+            "mean_duration_seconds": 8.07
+          },
+          "failures": [],
+          "runtime_summary": "cf/runtime/chrome-profile-field-variants/replayed_device_answers-20261215-1510.json"
+        },
+        {
+          "id": "environment_permission_default",
+          "group": "replayed_device_answers",
+          "description": "change the unique environment-audit permission string from denied to default",
+          "target": {
+            "permission": "default"
+          },
+          "diagnostic": true,
+          "dependency_status": "partial_recorded_answer",
+          "classification": "safe",
+          "mutations": [
+            {
+              "file": "answers/answers.json",
+              "path": "probes.2.fields._ec56ae994aa67aa7979b6220._2a3292ccf401d69d66e44a63"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "probes.2.fields._ec56ae994aa67aa7979b6220._2a3292ccf401d69d66e44a63"
+            }
+          ],
+          "mutation_count": 2,
+          "screening": {
+            "passed": 2,
+            "total": 2,
+            "mean_duration_seconds": 8.36
+          },
+          "confirmation": {
+            "passed": 8,
+            "total": 8,
+            "mean_duration_seconds": 8.01
+          },
+          "failures": [],
+          "runtime_summary": "cf/runtime/chrome-profile-field-variants/replayed_device_answers-20261215-1510.json"
+        }
+      ]
+    },
+    {
+      "group": "combination",
+      "raw_group": "combination",
+      "retest_of": null,
+      "protocol_confirmation_trials_per_site": 2,
+      "runtime_summary": "cf/runtime/chrome-profile-field-variants/combination-20261215-1525.json",
+      "control": {
+        "passed": true,
+        "screening": {
+          "passed": 2,
+          "total": 2,
+          "mean_duration_seconds": 9.24
+        },
+        "failures": []
+      },
+      "variants": [
+        {
+          "id": "combo_passed_fields",
+          "group": "combination",
+          "description": "single selected combination of deviceMemory=8 plus the three diagnostic replay changes that passed single-factor confirmation",
+          "target": {
+            "operations": [
+              {
+                "kind": "navigator",
+                "target": {
+                  "field": "deviceMemory",
+                  "value": 8
+                }
+              },
+              {
+                "kind": "graphics",
+                "target": {
+                  "gpu_model": "NVIDIA GeForce RTX 4090 (0x00002684)"
+                }
+              },
+              {
+                "kind": "fonts",
+                "target": {
+                  "remove_font_count": 1
+                }
+              },
+              {
+                "kind": "environment",
+                "target": {
+                  "permission": "default"
+                }
+              }
+            ]
+          },
+          "diagnostic": true,
+          "dependency_status": "mixed_with_partial_recorded_fields",
+          "classification": "safe",
+          "mutations": [
+            {
+              "file": "chrome-149-linux.json",
+              "path": "second.facts.navigator.deviceMemory"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "navigator.deviceMemory"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "navigator.deviceMemory"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "probes.37.fields._352450c74ddbc057a62e6ce7[1][1]"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "probes.37.fields._352450c74ddbc057a62e6ce7[1][1]"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "probes.27.fields._415c792a329e83e82f84ed28"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "probes.27.fields._1d399282de7f0b7beea00a6b"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "probes.27.fields._415c792a329e83e82f84ed28"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "probes.27.fields._1d399282de7f0b7beea00a6b"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "probes.2.fields._ec56ae994aa67aa7979b6220._2a3292ccf401d69d66e44a63"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "probes.2.fields._ec56ae994aa67aa7979b6220._2a3292ccf401d69d66e44a63"
+            }
+          ],
+          "mutation_count": 11,
+          "screening": {
+            "passed": 2,
+            "total": 2,
+            "mean_duration_seconds": 8.3
+          },
+          "confirmation": {
+            "passed": 8,
+            "total": 8,
+            "mean_duration_seconds": 8.23
+          },
+          "failures": [],
+          "runtime_summary": "cf/runtime/chrome-profile-field-variants/combination-20261215-1525.json"
+        }
+      ]
+    }
+  ]
+}

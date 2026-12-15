@@ -1,0 +1,755 @@
+{
+  "schema": 1,
+  "title": "cfsolve Chrome profile field-variant field-safety matrix",
+  "generated_at": "2026-12-15T14:57:40+08:00",
+  "build": {
+    "cfsolve_source_commit": "044267b64ebf52c35fd0e8d1779e701b4d8a45cc",
+    "cfsolve_image": "cfsolve-latest",
+    "cfsolve_image_id": "sha256:f052146cf240273081ebaaedce64ac9ad960d02b7a6b4e539e4ec71e66eceb3f",
+    "answers_reference": "f60d35ea941bf6cb",
+    "baseline_profile_sha256": "48ba10423d699ecfef398414c94535880f9c6af10559535d418187d9974c8854",
+    "baseline_answer_sha256": {
+      "answers/answers.json": "08b11ed8626aed27c93705543ff92184ad081b4f0f246aa14e26bb484798f8f6",
+      "answers/challenge-page-answers.json": "08b11ed8626aed27c93705543ff92184ad081b4f0f246aa14e26bb484798f8f6"
+    },
+    "canonical_profile_unchanged_in_all_runs": true
+  },
+  "protocol": {
+    "screening_sites": [
+      "nopecha",
+      "exitlag"
+    ],
+    "screening_trials_per_site": 1,
+    "confirmation_sites": [
+      "nopecha",
+      "exitlag",
+      "esports",
+      "rustclash"
+    ],
+    "confirmation_trials_per_site": 2,
+    "timeout_seconds": 120.0,
+    "proxy": null,
+    "sequential": true,
+    "fresh_container_and_cookies_per_trial": true
+  },
+  "totals": {
+    "trials": 72,
+    "successes": 65,
+    "failures": 7
+  },
+  "classification": {
+    "coherent_safe": [
+      "worker_navigator.deviceMemory=8"
+    ],
+    "coherent_unstable": [
+      "worker_navigator.hardwareConcurrency=8 (one network timeout, not an answer rejection)"
+    ],
+    "coherent_failed": [
+      "http_identity.chrome_149",
+      "http_identity.chrome_146",
+      "locale_intl.locale_en_us"
+    ],
+    "diagnostic_passes": [
+      "replayed_device_answers.graphics_rtx_4090",
+      "replayed_device_answers.fonts_remove_one",
+      "replayed_device_answers.environment_permission_default",
+      "combination.combo_passed_fields"
+    ],
+    "note": "Diagnostic passes changed only the mapped direct fields; derived hashes/metrics were not recomputed and are not counted as fully synchronized safe fields."
+  },
+  "groups": [
+    {
+      "group": "http_identity",
+      "runtime_summary": "cf/runtime/chrome-profile-field-variants/http_identity-20261215-1427.json",
+      "control": {
+        "passed": true,
+        "screening": {
+          "passed": 2,
+          "total": 2,
+          "mean_duration_seconds": 8.28
+        },
+        "failures": []
+      },
+      "variants": [
+        {
+          "id": "http_ua_149",
+          "group": "http_identity",
+          "description": "HTTP identity bundle targeting Chrome 149.0.0.0",
+          "target": {
+            "major": 149
+          },
+          "diagnostic": false,
+          "dependency_status": null,
+          "classification": "failed",
+          "mutations": [
+            {
+              "file": "chrome-149-linux.json",
+              "path": "transport.headers.User-Agent"
+            },
+            {
+              "file": "chrome-149-linux.json",
+              "path": "transport.headers.sec-ch-ua"
+            },
+            {
+              "file": "chrome-149-linux.json",
+              "path": "transport.headers.sec-ch-ua-full-version"
+            },
+            {
+              "file": "chrome-149-linux.json",
+              "path": "transport.headers.sec-ch-ua-full-version-list"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "navigator.userAgent"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "probes.12.fields._69d702bb50af44a7d6150c8c.brands[0].version"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "probes.12.fields._69d702bb50af44a7d6150c8c.brands[2].version"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "probes.12.fields._69d702bb50af44a7d6150c8c.fullVersionList[0].version"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "probes.12.fields._69d702bb50af44a7d6150c8c.fullVersionList[2].version"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "navigator.userAgent"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "probes.12.fields._69d702bb50af44a7d6150c8c.brands[0].version"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "probes.12.fields._69d702bb50af44a7d6150c8c.brands[2].version"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "probes.12.fields._69d702bb50af44a7d6150c8c.fullVersionList[0].version"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "probes.12.fields._69d702bb50af44a7d6150c8c.fullVersionList[2].version"
+            }
+          ],
+          "mutation_count": 14,
+          "screening": {
+            "passed": 0,
+            "total": 2,
+            "mean_duration_seconds": 7.36
+          },
+          "confirmation": {
+            "passed": 0,
+            "total": 0,
+            "mean_duration_seconds": null
+          },
+          "failures": [
+            {
+              "site": "nopecha",
+              "stage": "screening",
+              "trial": 0,
+              "outcome": "failure",
+              "failure_stage": "third_response_failed",
+              "duration_seconds": 7.562
+            },
+            {
+              "site": "exitlag",
+              "stage": "screening",
+              "trial": 0,
+              "outcome": "failure",
+              "failure_stage": "third_response_failed",
+              "duration_seconds": 7.157
+            }
+          ],
+          "runtime_summary": "cf/runtime/chrome-profile-field-variants/http_identity-20261215-1427.json"
+        },
+        {
+          "id": "http_ua_146",
+          "group": "http_identity",
+          "description": "HTTP identity bundle targeting Chrome 146.0.0.0",
+          "target": {
+            "major": 146
+          },
+          "diagnostic": false,
+          "dependency_status": null,
+          "classification": "failed",
+          "mutations": [
+            {
+              "file": "chrome-149-linux.json",
+              "path": "transport.headers.User-Agent"
+            },
+            {
+              "file": "chrome-149-linux.json",
+              "path": "transport.headers.sec-ch-ua"
+            },
+            {
+              "file": "chrome-149-linux.json",
+              "path": "transport.headers.sec-ch-ua-full-version"
+            },
+            {
+              "file": "chrome-149-linux.json",
+              "path": "transport.headers.sec-ch-ua-full-version-list"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "navigator.userAgent"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "probes.12.fields._69d702bb50af44a7d6150c8c.brands[0].version"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "probes.12.fields._69d702bb50af44a7d6150c8c.brands[2].version"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "probes.12.fields._69d702bb50af44a7d6150c8c.fullVersionList[0].version"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "probes.12.fields._69d702bb50af44a7d6150c8c.fullVersionList[2].version"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "navigator.userAgent"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "probes.12.fields._69d702bb50af44a7d6150c8c.brands[0].version"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "probes.12.fields._69d702bb50af44a7d6150c8c.brands[2].version"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "probes.12.fields._69d702bb50af44a7d6150c8c.fullVersionList[0].version"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "probes.12.fields._69d702bb50af44a7d6150c8c.fullVersionList[2].version"
+            }
+          ],
+          "mutation_count": 14,
+          "screening": {
+            "passed": 0,
+            "total": 2,
+            "mean_duration_seconds": 7.45
+          },
+          "confirmation": {
+            "passed": 0,
+            "total": 0,
+            "mean_duration_seconds": null
+          },
+          "failures": [
+            {
+              "site": "nopecha",
+              "stage": "screening",
+              "trial": 0,
+              "outcome": "failure",
+              "failure_stage": "third_response_failed",
+              "duration_seconds": 7.5
+            },
+            {
+              "site": "exitlag",
+              "stage": "screening",
+              "trial": 0,
+              "outcome": "failure",
+              "failure_stage": "third_response_failed",
+              "duration_seconds": 7.406
+            }
+          ],
+          "runtime_summary": "cf/runtime/chrome-profile-field-variants/http_identity-20261215-1427.json"
+        }
+      ]
+    },
+    {
+      "group": "worker_navigator",
+      "runtime_summary": "cf/runtime/chrome-profile-field-variants/worker_navigator-20261215-1435.json",
+      "control": {
+        "passed": true,
+        "screening": {
+          "passed": 2,
+          "total": 2,
+          "mean_duration_seconds": 8.1
+        },
+        "failures": []
+      },
+      "variants": [
+        {
+          "id": "nav_hardwareconcurrency_8",
+          "group": "worker_navigator",
+          "description": "worker navigator hardwareConcurrency=8 synchronized into profile facts and answers",
+          "target": {
+            "field": "hardwareConcurrency",
+            "value": 8
+          },
+          "diagnostic": false,
+          "dependency_status": null,
+          "classification": "unstable",
+          "mutations": [
+            {
+              "file": "chrome-149-linux.json",
+              "path": "second.facts.navigator.hardwareConcurrency"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "navigator.hardwareConcurrency"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "navigator.hardwareConcurrency"
+            }
+          ],
+          "mutation_count": 3,
+          "screening": {
+            "passed": 2,
+            "total": 2,
+            "mean_duration_seconds": 9.48
+          },
+          "confirmation": {
+            "passed": 3,
+            "total": 4,
+            "mean_duration_seconds": 15.53
+          },
+          "failures": [
+            {
+              "site": "exitlag",
+              "stage": "confirmation",
+              "trial": 1,
+              "outcome": "failure",
+              "failure_stage": "second_response_failed",
+              "duration_seconds": 37.188
+            }
+          ],
+          "runtime_summary": "cf/runtime/chrome-profile-field-variants/worker_navigator-20261215-1435.json"
+        },
+        {
+          "id": "nav_devicememory_8",
+          "group": "worker_navigator",
+          "description": "worker navigator deviceMemory=8 synchronized into profile facts and answers",
+          "target": {
+            "field": "deviceMemory",
+            "value": 8
+          },
+          "diagnostic": false,
+          "dependency_status": null,
+          "classification": "safe",
+          "mutations": [
+            {
+              "file": "chrome-149-linux.json",
+              "path": "second.facts.navigator.deviceMemory"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "navigator.deviceMemory"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "navigator.deviceMemory"
+            }
+          ],
+          "mutation_count": 3,
+          "screening": {
+            "passed": 2,
+            "total": 2,
+            "mean_duration_seconds": 9.67
+          },
+          "confirmation": {
+            "passed": 8,
+            "total": 8,
+            "mean_duration_seconds": 8.46
+          },
+          "failures": [],
+          "runtime_summary": "cf/runtime/chrome-profile-field-variants/worker_navigator-20261215-1435.json"
+        }
+      ]
+    },
+    {
+      "group": "locale_intl",
+      "runtime_summary": "cf/runtime/chrome-profile-field-variants/locale_intl-20261215-1505.json",
+      "control": {
+        "passed": true,
+        "screening": {
+          "passed": 2,
+          "total": 2,
+          "mean_duration_seconds": 7.81
+        },
+        "failures": []
+      },
+      "variants": [
+        {
+          "id": "locale_en_us",
+          "group": "locale_intl",
+          "description": "navigator languages plus recorded Intl and keyboard-layout locale values for en-US",
+          "target": {
+            "locale": "en-US"
+          },
+          "diagnostic": false,
+          "dependency_status": null,
+          "classification": "failed",
+          "mutations": [
+            {
+              "file": "chrome-149-linux.json",
+              "path": "second.facts.navigator.languages"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "navigator.languages"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "probes.14.fields._7cf0df6a7fc8281cec37f775"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "probes.14.fields._4bab9309fce07a899aae3d6a"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "probes.14.fields._fdc74a44419b9cc4c3a5b4e9"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "probes.14.fields._79ec0684e080787dc882812c"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "probes.14.fields._17a81c0d36c074cd4b386d7e"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "probes.14.fields._494088ea66c42bad2995c568"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "probes.14.fields._f19cd18135ec769b63c40cd6"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "probes.14.fields._11fb6d168eab8b8452404a5d"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "probes.13.fields._121fd68492b7fe72a897be54"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "navigator.languages"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "probes.14.fields._7cf0df6a7fc8281cec37f775"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "probes.14.fields._4bab9309fce07a899aae3d6a"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "probes.14.fields._fdc74a44419b9cc4c3a5b4e9"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "probes.14.fields._79ec0684e080787dc882812c"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "probes.14.fields._17a81c0d36c074cd4b386d7e"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "probes.14.fields._494088ea66c42bad2995c568"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "probes.14.fields._f19cd18135ec769b63c40cd6"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "probes.14.fields._11fb6d168eab8b8452404a5d"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "probes.13.fields._121fd68492b7fe72a897be54"
+            }
+          ],
+          "mutation_count": 21,
+          "screening": {
+            "passed": 0,
+            "total": 2,
+            "mean_duration_seconds": 6.88
+          },
+          "confirmation": {
+            "passed": 0,
+            "total": 0,
+            "mean_duration_seconds": null
+          },
+          "failures": [
+            {
+              "site": "nopecha",
+              "stage": "screening",
+              "trial": 0,
+              "outcome": "failure",
+              "failure_stage": "third_response_failed",
+              "duration_seconds": 6.719
+            },
+            {
+              "site": "exitlag",
+              "stage": "screening",
+              "trial": 0,
+              "outcome": "failure",
+              "failure_stage": "third_response_failed",
+              "duration_seconds": 7.031
+            }
+          ],
+          "runtime_summary": "cf/runtime/chrome-profile-field-variants/locale_intl-20261215-1505.json"
+        }
+      ]
+    },
+    {
+      "group": "replayed_device_answers",
+      "runtime_summary": "cf/runtime/chrome-profile-field-variants/replayed_device_answers-20261215-1510.json",
+      "control": {
+        "passed": true,
+        "screening": {
+          "passed": 2,
+          "total": 2,
+          "mean_duration_seconds": 8.62
+        },
+        "failures": []
+      },
+      "variants": [
+        {
+          "id": "graphics_rtx_4090",
+          "group": "replayed_device_answers",
+          "description": "replace the direct WebGL renderer model string with RTX 4090",
+          "target": {
+            "gpu_model": "NVIDIA GeForce RTX 4090 (0x00002684)"
+          },
+          "diagnostic": true,
+          "dependency_status": "partial_recorded_answer",
+          "classification": "safe",
+          "mutations": [
+            {
+              "file": "answers/answers.json",
+              "path": "probes.37.fields._352450c74ddbc057a62e6ce7[1][1]"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "probes.37.fields._352450c74ddbc057a62e6ce7[1][1]"
+            }
+          ],
+          "mutation_count": 2,
+          "screening": {
+            "passed": 2,
+            "total": 2,
+            "mean_duration_seconds": 8.09
+          },
+          "confirmation": {
+            "passed": 8,
+            "total": 8,
+            "mean_duration_seconds": 8.27
+          },
+          "failures": [],
+          "runtime_summary": "cf/runtime/chrome-profile-field-variants/replayed_device_answers-20261215-1510.json"
+        },
+        {
+          "id": "fonts_remove_one",
+          "group": "replayed_device_answers",
+          "description": "remove the last recorded font token and decrement the font count",
+          "target": {
+            "remove_font_count": 1
+          },
+          "diagnostic": true,
+          "dependency_status": "partial_recorded_answer",
+          "classification": "safe",
+          "mutations": [
+            {
+              "file": "answers/answers.json",
+              "path": "probes.27.fields._415c792a329e83e82f84ed28"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "probes.27.fields._1d399282de7f0b7beea00a6b"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "probes.27.fields._415c792a329e83e82f84ed28"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "probes.27.fields._1d399282de7f0b7beea00a6b"
+            }
+          ],
+          "mutation_count": 4,
+          "screening": {
+            "passed": 2,
+            "total": 2,
+            "mean_duration_seconds": 8.47
+          },
+          "confirmation": {
+            "passed": 8,
+            "total": 8,
+            "mean_duration_seconds": 8.07
+          },
+          "failures": [],
+          "runtime_summary": "cf/runtime/chrome-profile-field-variants/replayed_device_answers-20261215-1510.json"
+        },
+        {
+          "id": "environment_permission_default",
+          "group": "replayed_device_answers",
+          "description": "change the unique environment-audit permission string from denied to default",
+          "target": {
+            "permission": "default"
+          },
+          "diagnostic": true,
+          "dependency_status": "partial_recorded_answer",
+          "classification": "safe",
+          "mutations": [
+            {
+              "file": "answers/answers.json",
+              "path": "probes.2.fields._ec56ae994aa67aa7979b6220._2a3292ccf401d69d66e44a63"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "probes.2.fields._ec56ae994aa67aa7979b6220._2a3292ccf401d69d66e44a63"
+            }
+          ],
+          "mutation_count": 2,
+          "screening": {
+            "passed": 2,
+            "total": 2,
+            "mean_duration_seconds": 8.36
+          },
+          "confirmation": {
+            "passed": 8,
+            "total": 8,
+            "mean_duration_seconds": 8.01
+          },
+          "failures": [],
+          "runtime_summary": "cf/runtime/chrome-profile-field-variants/replayed_device_answers-20261215-1510.json"
+        }
+      ]
+    },
+    {
+      "group": "combination",
+      "runtime_summary": "cf/runtime/chrome-profile-field-variants/combination-20261215-1525.json",
+      "control": {
+        "passed": true,
+        "screening": {
+          "passed": 2,
+          "total": 2,
+          "mean_duration_seconds": 9.24
+        },
+        "failures": []
+      },
+      "variants": [
+        {
+          "id": "combo_passed_fields",
+          "group": "combination",
+          "description": "single selected combination of deviceMemory=8 plus the three diagnostic replay changes that passed single-factor confirmation",
+          "target": {
+            "operations": [
+              {
+                "kind": "navigator",
+                "target": {
+                  "field": "deviceMemory",
+                  "value": 8
+                }
+              },
+              {
+                "kind": "graphics",
+                "target": {
+                  "gpu_model": "NVIDIA GeForce RTX 4090 (0x00002684)"
+                }
+              },
+              {
+                "kind": "fonts",
+                "target": {
+                  "remove_font_count": 1
+                }
+              },
+              {
+                "kind": "environment",
+                "target": {
+                  "permission": "default"
+                }
+              }
+            ]
+          },
+          "diagnostic": true,
+          "dependency_status": "mixed_with_partial_recorded_fields",
+          "classification": "safe",
+          "mutations": [
+            {
+              "file": "chrome-149-linux.json",
+              "path": "second.facts.navigator.deviceMemory"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "navigator.deviceMemory"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "navigator.deviceMemory"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "probes.37.fields._352450c74ddbc057a62e6ce7[1][1]"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "probes.37.fields._352450c74ddbc057a62e6ce7[1][1]"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "probes.27.fields._415c792a329e83e82f84ed28"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "probes.27.fields._1d399282de7f0b7beea00a6b"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "probes.27.fields._415c792a329e83e82f84ed28"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "probes.27.fields._1d399282de7f0b7beea00a6b"
+            },
+            {
+              "file": "answers/answers.json",
+              "path": "probes.2.fields._ec56ae994aa67aa7979b6220._2a3292ccf401d69d66e44a63"
+            },
+            {
+              "file": "answers/challenge-page-answers.json",
+              "path": "probes.2.fields._ec56ae994aa67aa7979b6220._2a3292ccf401d69d66e44a63"
+            }
+          ],
+          "mutation_count": 11,
+          "screening": {
+            "passed": 2,
+            "total": 2,
+            "mean_duration_seconds": 8.3
+          },
+          "confirmation": {
+            "passed": 8,
+            "total": 8,
+            "mean_duration_seconds": 8.23
+          },
+          "failures": [],
+          "runtime_summary": "cf/runtime/chrome-profile-field-variants/combination-20261215-1525.json"
+        }
+      ]
+    }
+  ]
+}
